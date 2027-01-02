@@ -769,8 +769,10 @@
     ".c5dd-ar{flex:none;width:14px;height:14px;font-size:0;line-height:0;color:transparent;background:center/14px 14px no-repeat url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fca5a5' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E\");transition:transform .18s ease}",
     ".c5dd.open .c5dd-ar{transform:rotate(180deg)}",
     ".c5dd.open .c5dd-btn{border-color:#ef4444;box-shadow:0 0 0 1px rgba(239,68,68,.18)}",
-    ".c5dd-pop{position:absolute;z-index:80;top:calc(100% + 4px);left:0;min-width:100%;max-width:min(92vw,340px);max-height:236px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#151518;border:1px solid #4a2428;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.72);padding:5px;display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:4px}",
+    /* v270 — 불투명 #141418 표면(iOS 에서 배경 비침 방지: 레거시 -webkit-overflow-scrolling 제거) · below 전용 .down */
+    ".c5dd-pop{position:absolute;z-index:80;top:calc(100% + 4px);left:0;min-width:100%;max-width:min(92vw,340px);max-height:236px;overflow-y:auto;background:#141418;border:1px solid #4a2428;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.72);padding:5px;display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:4px}",
     ".c5dd-pop[hidden]{display:none}",
+    ".c5dd-pop.down{top:calc(100% + 6px);bottom:auto;left:0;right:0;width:100%;min-width:0;max-width:none}",
     ".c5dd-pop.grid{grid-template-columns:repeat(6,minmax(0,1fr));left:0;right:auto;min-width:172px}",
     ".c5dd-pop.list{grid-template-columns:1fr;min-width:150px}",
     ".c5dd-opt{background:#171719;border:1px solid #2b2b30;color:#9ea6b8;border-radius:7px;padding:5px 6px;font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;text-align:center;white-space:nowrap;min-height:28px;line-height:1.15}",
@@ -779,9 +781,13 @@
     ".c5sf-rrow .c5dd{flex:1 1 0;min-width:0}",
     ".c5sf-rrow .c5dd-btn{height:30px;border-radius:7px;font-size:11px;padding:0 6px}",
     ".c5sf-rrow .c5dd-pop.grid{grid-template-columns:repeat(5,minmax(0,1fr));min-width:168px;max-width:230px}",
+    /* v270 — 시작/목표 별 드롭다운: 직업 탭 «직업군» 과 같은 1열 목록 · 트리거와 같은 폭 · 항상 아래로 · 5개 보이는 높이 */
+    ".c5sf-rrow .c5dd-pop.list{left:0;right:0;width:100%;min-width:0;max-width:none;max-height:192px;padding:6px;gap:5px;top:calc(100% + 6px);bottom:auto;background:#141418;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.78);overflow-y:auto}",
+    ".c5sf-rrow .c5dd-pop.list .c5dd-opt{display:flex;align-items:center;width:100%;box-sizing:border-box;height:32px;min-height:32px;padding:0 10px;font-size:11.5px;font-weight:800;border-radius:7px;text-align:left;white-space:nowrap;line-height:1}",
     "#app .c5dd-btn{min-height:32px!important;height:32px!important;padding:0 8px!important}",
     "#app .c5sf-rrow .c5dd-btn{min-height:30px!important;height:30px!important}",
     "#app .c5dd-opt{min-height:28px!important;height:auto!important;padding:5px 6px!important}",
+    "#app .c5sf-rrow .c5dd-pop.list .c5dd-opt{height:32px!important;min-height:32px!important;padding:0 10px!important}",
     "/* 🎲 잠재능력 계산기 */",
     ".c5pot-b{padding:2px 10px 10px!important;display:flex;flex-direction:column;gap:7px;min-width:0}",
     ".c5pot-card{background:#161616;border:1px solid #292929;border-radius:10px;padding:8px 9px;min-width:0;display:flex;flex-direction:column;gap:6px}",
@@ -5018,7 +5024,7 @@
   function renderItem(ctx) {
     ensureCss();
     ensureItemCss();
-    var st = itemState(ctx), now = stepNowIdx(), h = "";
+    var st = itemState(ctx), h = "";
     /* 일반 월드 캐릭터 — 챌린저스 전용 아이템 루트를 그대로 쓰지 않게 탭 맨 위에 안내를 붙인다 */
     var dW = charData(ctx), wW = dW ? String(dW.world || "") : "";
     var gw = !!gwNameOf(ctx);
@@ -5048,33 +5054,11 @@
        카드·토글·주요 스펙 효율 8개 타일을 슬림하게 압축 */
     h += '<section class="c5r-sec" data-c5r-speceff="1">'
       + secHead("📐", "스펙 효율", "주요 8 · 세부 13 · 내 환산 기준")
-      + '<div class="c5r-card pad" style="padding:7px 7px 0">'
+      + '<div class="c5r-card pad" style="padding:7px 7px 7px">'
       + '<div id="calc-speceff" data-calc="speceff" data-speceff-mount="1">'
       + '<b>📐 스펙 효율</b><span class="hint">환산 엔진을 불러오면 여기에 붙어요 — 새로고침하면 이어서 떠요.</span>'
       + '</div></div></section>';
-    var G = goalCtx();
-    /* v254 — 아이템 탭 상단 요약·안내 블록 전부 제거(사용자 지시 «이거도 블럭다없애»):
-       · 인트로(12/17 Day 1부터 … · 📌 기준) · 🎯 목표/패스 요약 박스(c5i-basis) · 💳 패스·리워드 요약 · 🧭 순서·원칙 · 🎯 285+그마 최소 비용 세팅
-       · 아래 «일자별 아이템 루트» STEP 아코디언·체크는 그대로 유지 */
-    if (!gw) {
-    /* v242 — 하드 힐데 배율 100% 이상이면 «일자별 아이템 루트» 섹션을 숨겨요 (아래 데이터·함수는 그대로 둬요) */
-    if (!hardHildeCutDone()) {
-    h += '<section class="c5r-sec"><div class="c5r-hd"><span class="ic">🎯</span><h2>일자별 아이템 루트</h2>'
-      + '<span class="sub">' + (gw ? "12/17(목) Day 1 → 3/31(수) · 일반 월드 레벨·장비 기준"
-        : "12/17(목) Day 1 → 2027-03-18(목) 점검 전 육성 → 종료 리프 3/18 점검 후 시작 ~ 3/31(수) 23:59") + '</span></div>'
-      + '<div class="c5r-card pad">'
-      + '<div class="c5r-steps c5i-tl">' + timelineHtml(ctx, st) + "</div>"
-      + note("· 배지 = <b>획득처</b> · <b>→</b> 뒤 = 쓰는 곳 · 지난 날짜·자동 확인분은 흐림·취소선<br>"
-        + "· <b>여명 완작/직작은 택1</b> — 두 줄이지만 집계는 <b>1칸</b>(「기본/선택」만 할 일)<br>"
-        + "· 이 탭 <b>일정 STEP 1~7</b> / 육성 <b>레벨 STEP 1~7</b>")
-      + note(gw ? "<b>🌐 일반 월드</b> — 아래 일정은 레벨·장비·사냥터 참고용이에요"
-        : "<b>🎯 " + esc(goalText(G)) + "</b> 기준 — <b>목표 필수</b>는 그대로 · <b>목표 밖</b>은 목표 올릴 때만<br>"
-        + "각 칸 머리의 <b>🎯 이번 주 강화 목표</b>가 그 주 장비 기준이에요")
-      + (gw ? "" : note("<b>1.2.422 본섭</b> — 메이린(노멀) <b>Lv.235</b> · HP -92.4% · 데스 5→10 · <b>챌린저스 Lv.260+ 미션 진행 캐릭터만</b>"
-        + '<details class="c5more"><summary><span>1.2.422 변경 자세히 보기</span></summary><div class="c5more-b">· 입장은 챌린저스 월드 Lv.260+ · 챌린저스 월드 미션 또는 아이템 버닝 PLUS의 메이린 처치 미션 진행 중(미완료) 캐릭터만 (일반 월드 캐릭터는 입장 불가)<br>· 해방 미션 장비 착용 제한 삭제 · 아르크스·오디움·도원경 <b>일퀘 심볼 30개</b></div></details>'))
-      + "</div></section>";
-    }
-    }   /* if (!gw) */
+    /* v270 — «일자별 아이템 루트» 섹션 제거(사용자 지시 «일자별아이템루트도없애»). 아이템 탭 마지막은 스펙 효율 카드. */
     /* v256 — 사용자 지시: 이벤트 · 공지 / 모바일 바로가기 섹션 제거 */
     return '<div class="c5r" data-c5r-tab="item">' + h + "</div>";
   }

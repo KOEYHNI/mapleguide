@@ -65,7 +65,7 @@
       for (i = 0; i < opts.length; i++) if (String(opts[i][0]) === String(cfg.value == null ? "" : cfg.value)) { cur = opts[i]; break; }
       if (cur) curL = cur[1]; else if (cfg.placeholder) curL = cfg.placeholder; else if (opts.length) { cur = opts[0]; curL = cur[1]; }
       var val = cur ? String(cur[0]) : String(cfg.value == null ? "" : cfg.value);
-      var popCls = "c5dd-pop" + (cfg.list ? " list" : (cfg.grid ? " grid" : ""));
+      var popCls = "c5dd-pop" + (cfg.list ? " list" : (cfg.grid ? " grid" : "")) + (cfg.down ? " down" : "");
       var attrs = cfg.attrs || "";
       /* v263 — cls 는 버튼에만 적용(래퍼 <span class=c5dd> 는 배경·테두리·패딩 0) → 옛 select 래퍼 클래스(.c5e-unit·.c5sf-sel2)로 인한 이중 박스 제거 */
       var h = '<span class="c5dd" data-c5dd="1">'
@@ -147,6 +147,8 @@
     function placePop(btn, pop, wrap) {
       try {
         pop.style.left = ""; pop.style.top = ""; pop.style.bottom = ""; pop.style.right = "";
+        /* v270 — down 팝오버(스타포스 시작/목표)는 항상 트리거 오른쪽 아래로: CSS 가 폭 100%·top:calc(100%+6px) 를 잡아요 */
+        if (pop.classList && pop.classList.contains("down")) return;
         var wr = wrap.getBoundingClientRect(), pr = pop.getBoundingClientRect(), br = btn.getBoundingClientRect();
         var W = root.innerWidth || (DOC && DOC.documentElement && DOC.documentElement.clientWidth) || 390;
         var H = root.innerHeight || (DOC && DOC.documentElement && DOC.documentElement.clientHeight) || 844;
@@ -169,7 +171,14 @@
         wrap.className = wrap.className.replace(/\s*\bopen\b/g, "") + " open";
         pop.hidden = false;
         btn.setAttribute("aria-expanded", "true");
-        try { pop.scrollTop = 0; } catch (e) {}
+        try {
+          pop.scrollTop = 0;
+          /* v270 — 목록형 팝오버: 현재 선택된 항목이 보이도록 안에서 자동 스크롤 */
+          var selO = pop.querySelector ? pop.querySelector(".c5dd-opt.on") : null;
+          if (selO && selO.offsetHeight) {
+            pop.scrollTop = Math.max(0, selO.offsetTop - Math.max(0, (pop.clientHeight - selO.offsetHeight) / 2));
+          }
+        } catch (e) {}
         placePop(btn, pop, wrap);
         if (btn.scrollIntoView && !btn.__c5ddSeen) { btn.__c5ddSeen = 1; }
       } else {
@@ -2584,15 +2593,20 @@
     ".c5p-pstage{margin-top:7px;font-size:10.5px;color:#cbd5e1;text-align:left}",
     ".c5p-top .c5p-budget{font-size:11px}",
     ".c5p-list{margin-top:4px}",
-    ".c5p-scroll-wrap{position:relative}",
-    ".c5p-list.scroll{max-height:335px;overflow-y:scroll;padding-right:6px;padding-bottom:10px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#64748b #171717}",
+    ".c5p-scroll-wrap{position:relative;min-width:0}",
+    ".c5p-list.scroll{max-height:335px;overflow-y:auto;padding-right:6px;padding-bottom:42px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#64748b #171717}",
     ".c5p-list.scroll::-webkit-scrollbar{width:6px;display:block}",
     ".c5p-list.scroll::-webkit-scrollbar-track{background:#171717;border-radius:99px}",
     ".c5p-list.scroll::-webkit-scrollbar-thumb{background:#64748b;border-radius:99px;border:1px solid #171717}",
     ".c5p-list.scroll::-webkit-scrollbar-thumb:active{background:#94a3b8}",
-    /* v269 — «▾ 아래로 스크롤해서 더 보기» 는 스크롤 박스 바깥의 정상 플로우 안내(겹침 0) · 맨 아래 닿으면 자동 숨김 */
-    ".c5p-scroll-fade{display:flex;align-items:center;justify-content:center;height:26px;margin-top:2px;font-size:11px;font-weight:700;color:#94a3b8;pointer-events:none;transition:opacity .15s ease}",
-    ".c5p-scroll-fade.at-end{opacity:0;height:0;margin:0;overflow:hidden}",
+    /* v270 — «▾ 아래로 스크롤해서 더 보기»: 스크롤 박스 높이에 영향 없는 투명 오버레이(하단 가장자리 위에 띄움)
+       · 어두운 그라디언트 그림자 + 글자 text-shadow · pointer-events:none(아래 입력칸·스크롤 조작 방해 0) · 맨 아래 닿으면 opacity 0 */
+    ".c5p-scroll-fade{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:11px;font-weight:700;color:#dbe3ef;text-shadow:0 1px 3px rgba(0,0,0,.95);background:linear-gradient(to top,rgba(11,11,13,.92) 0%,rgba(11,11,13,.55) 55%,rgba(11,11,13,0) 100%);pointer-events:none;transition:opacity .15s ease;z-index:2;box-sizing:border-box}",
+    ".c5p-scroll-fade.at-end{opacity:0}",
+    /* v270 — 추천 아이템 헤더 우측 «× 닫기» (하단 닫기와 같은 동작) */
+    ".c5p-h .c5p-closetop{margin-left:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;height:26px;min-height:0;padding:0 10px;border-radius:999px;border:1px solid rgba(220,38,38,.55);background:rgba(220,38,38,.16);color:#fca5a5;font-family:inherit;font-size:11px;font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:none;box-sizing:border-box}",
+    "html body #app .c5p .c5p-closetop{height:26px!important;min-height:0!important;padding:0 10px!important}",
+    ".c5p .c5p-closetop:active{background:rgba(220,38,38,.24)}",
     /* v269 — 전체 N개 보기: «아래로 스크롤해서 더 보기» 처럼 가벼운 중앙 텍스트 버튼(목록 스크롤 영역 안 맨 아래 정상 플로우) */
     ".c5p .c5p-morelink{display:flex;align-items:center;justify-content:center;width:100%;margin:0;padding:8px 14px;border:0;border-radius:0;background:transparent;color:#cbd5e1;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:none}",
     "html body #app .c5p .c5p-morelink{height:auto;min-height:0}",
@@ -6887,7 +6901,8 @@
     var reveal = Math.max(5, int(st && st.reveal, 5));
     var h = [], i;
 
-    h.push('<div class="c5p-h">🎯 추천 아이템 <span class="c5p-sub">전체 아이템 · 직작·완작 포함 · 억당 효율순</span></div>');
+    h.push('<div class="c5p-h">🎯 추천 아이템 <span class="c5p-sub">전체 아이템 · 직작·완작 포함 · 억당 효율순</span>'
+      + '<button type="button" class="c5p-closetop" data-pk="closetop" aria-label="추천 아이템 닫기">× 닫기</button></div>');
     if (gwName) {
       h.push('<div class="c5c-note">🌐 <b>일반 월드</b> — 지금 착용 장비에서 <b>스펙이 오르는 후보</b>를 옥션·직접 파밍 기준으로 골라 <b>억당 효율순</b>으로 보여요. 위 <b>⭐ 샤타포스·🎲 미라클</b> 기준 토글로 <b>내 장비 직작</b>(별 달기·윗잠 등업) 기대비용도 보고, 챌린저스 전용 구매 순서·코인 계획만 빼요. 칠흑·여명·에테르넬·아케인·시드링 모두 그대로 추천해요.</div>');
     } else {
@@ -7107,8 +7122,9 @@
         var fadeEl = box.querySelector('[data-pk="fade"]');
         if (fadeEl && listEl.classList.contains("scroll")) {
           var syncFade = function () {
-            var atEnd = (listEl.scrollTop + listEl.clientHeight) >= (listEl.scrollHeight - 10);
-            fadeEl.classList.toggle("at-end", atEnd);
+            /* v270 — 더 스크롤할 내용이 8px 초과로 남아 있을 때만 보이고, 맨 아래 닿으면 사라져요 */
+            var more = (listEl.scrollHeight - listEl.scrollTop - listEl.clientHeight) > 8;
+            fadeEl.classList.toggle("at-end", !more);
           };
           listEl.onscroll = syncFade;
           syncFade();
@@ -7123,15 +7139,18 @@
         var adv = box.querySelector('[data-pk="advice"]');
         if (adv) { adv.innerHTML = renderPriceAdviceHtml(PRICE, priceGoalProfile()); bindAdvice(); }
       };
-      var closeBtn = box.querySelector('[data-pk="close"]');
-      if (closeBtn) closeBtn.onclick = function (e) {
+      function closeAdvice(e) {
         if (e && e.preventDefault) e.preventDefault();
         PRICE.data = null;
         PRICE.error = "";
         PRICE.reveal = 5;
         PRICE._fiveH = 0;
         rerender();
-      };
+      }
+      var closeBtn = box.querySelector('[data-pk="close"]');
+      if (closeBtn) closeBtn.onclick = closeAdvice;
+      var closeTop = box.querySelector('[data-pk="closetop"]');
+      if (closeTop) closeTop.onclick = closeAdvice;
       /* v214 — 기간제 아이템 참고가 직접 수정 (억) → 저장하고 추천 목록만 다시 그려요 */
       var pes = box.querySelectorAll('[data-pk="pedit"]');
       for (var pi = 0; pi < pes.length; pi++) {
@@ -8815,9 +8834,9 @@
       /* 3. 시작 → 목표 1줄 드롭다운 (파괴 설정 위로) */
       + '<div class="c5sf-card c5sf-ran">'
       + '<div class="c5sf-rrow">'
-      + '<span class="c5sf-rl">시작</span>' + (root.C5DD ? root.C5DD.html({ id: "c5sf-s0", value: String(st.s0), options: sfStarOptsList("s0"), aria: "시작 단계", cls: "c5sf-sel2", grid: true }) : '')
+      + '<span class="c5sf-rl">시작</span>' + (root.C5DD ? root.C5DD.html({ id: "c5sf-s0", value: String(st.s0), options: sfStarOptsList("s0"), aria: "시작 단계", cls: "c5sf-sel2", list: true, down: true }) : '')
       + '<span class="c5sf-arw">→</span>'
-      + '<span class="c5sf-rl">목표</span>' + (root.C5DD ? root.C5DD.html({ id: "c5sf-s1", value: String(st.s1), options: sfStarOptsList("s1"), aria: "목표 단계", cls: "c5sf-sel2", grid: true }) : '')
+      + '<span class="c5sf-rl">목표</span>' + (root.C5DD ? root.C5DD.html({ id: "c5sf-s1", value: String(st.s1), options: sfStarOptsList("s1"), aria: "목표 단계", cls: "c5sf-sel2", list: true, down: true }) : '')
       + '</div>'
       + '</div>'
       /* 4. 파괴방지 · 확정복구 · 강화 최적화 (이중 박스 제거 · 칩 컴팩트) */

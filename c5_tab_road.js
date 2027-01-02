@@ -1242,7 +1242,7 @@ var HO_CSS = [
 ".c5ho-bd{padding:8px 0 0;min-width:0}",
 ".c5ho{display:flex;flex-direction:column;gap:0;min-width:0}",
 /* v260 — 다크 라운드 카드(#161616·#292929·14px·padding 10px 12px) 안 가운데에 [✨ 사냥 최적화 하기] · .c5p-btn-reco 와 동일 규격(padding 10px 22px · 13px · 800 · radius 7px · #ef4444) */
-".c5ho-card{background:#161616;border:1px solid #292929;border-radius:14px;padding:10px 12px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.02);min-width:0}",
+".c5ho-card{background:#161616;border:1px solid #292929;border-radius:14px;padding:10px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.02);min-width:0}",   /* v270 — 보스 .c5bo-card 와 같은 padding(10px 12px) 로 맞춤(하단 0 → 10) */
 ".c5ho-top{display:flex;align-items:center;justify-content:center;padding:8px 0 0;margin:2px 0 4px}",
 ".c5ho-go{background:linear-gradient(180deg,#3a1418,#221013);border:1px solid #ef4444;color:#ffe1e1;font-family:inherit;font-weight:800;border-radius:7px;font-size:13px;line-height:1.45;padding:10px 22px;height:auto;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}",
 ".c5ho-go:active{transform:translateY(1px)}",
@@ -1259,7 +1259,7 @@ var HO_CSS = [
 "#app .c5ho-more{height:28px!important;min-height:0!important}",
 ".c5ho-more:active{background:#1b1b1f}",
 ".c5ho-more[aria-expanded=\"true\"]{border-color:rgba(239,68,68,.5);color:#fecaca;background:rgba(239,68,68,.08)}",
-".c5ho-detail{display:flex;flex-direction:column;gap:6px;min-width:0;margin-top:8px;padding:8px 0 8px;border-top:1px solid #242428}",
+".c5ho-detail{display:flex;flex-direction:column;gap:6px;min-width:0;margin-top:8px;padding:8px 0 0;border-top:1px solid #242428}",   /* v270 — 보스 .c5bo-detail 과 동일(하단 여백은 카드 padding 10) */
 ".c5ho-detail[hidden]{display:none}",
 /* v259 인라인 체크박스 1줄 (테두리 박스 없음) */
 ".c5ho-cks{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:22px}",

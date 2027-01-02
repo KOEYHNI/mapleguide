@@ -16,12 +16,12 @@
 <meta name="color-scheme" content="dark">
 <title>메이플 가이드</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="icon" href="favicon.ico?v=269" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=269">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=269">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=269">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=269">
-<link rel="manifest" href="manifest.json?v=269">
+<link rel="icon" href="favicon.ico?v=270" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=270">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=270">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=270">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=270">
+<link rel="manifest" href="manifest.json?v=270">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="메이플 가이드">
@@ -1194,9 +1194,9 @@ html body #p3 .c5r-sec:last-child .c5r-acc-b{padding-bottom:0}
 html body #p3 .c5r-acc-b > .c5r-note:last-child{margin-bottom:0}
 html body #p3 .c5r-note > details.c5more:last-child{margin-top:6px}
 html body #p5 .c5r > .c5r-sec:last-child{margin-bottom:0}
-html body #p5 .c5r-sec:last-child .c5r-card.pad{padding-bottom:0}
-html body #p5 .c5e{padding-bottom:0}
-html body #p5 .c5e-tile{padding-bottom:0}
+/* v270 — 일자별 아이템 루트 제거 뒤 아이템 탭 마지막은 스펙 효율 카드 — 안쪽 여백(카드 8 + .c5e 8 = 16px)을 상·좌우와 균형 맞춰요 */
+html body #p5 .c5e{padding:7px 8px 7px}
+html body #p5 .c5e-tile{padding:5px 8px 7px}
 </style>
 </head>
 <body>
@@ -1213,7 +1213,7 @@ html body #p5 .c5e-tile{padding-bottom:0}
   <header class="hero">
     <div class="hhead">
       <div class="htitle">
-        <h1><img class="hlogo" id="hlogo" src="assets/icon-192.png?v=269" alt="메이플 가이드"><span id="htitle">메이플 가이드</span></h1>
+        <h1><img class="hlogo" id="hlogo" src="assets/icon-192.png?v=270" alt="메이플 가이드"><span id="htitle">메이플 가이드</span></h1>
         <span class="dday" id="dday">D-1</span>
       </div>
       <div class="hact">
@@ -1312,7 +1312,7 @@ html body #p5 .c5e-tile{padding-bottom:0}
   <!-- v252 — 조회 중 중앙 원형 게이지 로딩창 (단계: 캐릭터 → 환산 → 기록 → 화면) -->
   <div class="c5lo-bd" id="c5loadov" hidden aria-hidden="true">
     <div class="c5lo-card" role="status" aria-live="polite" aria-atomic="true" aria-label="불러오는 중">
-      <img class="c5lo-leaf" src="assets/icon-192.png?v=269" alt="" aria-hidden="true">
+      <img class="c5lo-leaf" src="assets/icon-192.png?v=270" alt="" aria-hidden="true">
       <div class="c5lo-ring">
         <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
           <defs><linearGradient id="c5loGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fca5a5"/><stop offset="55%" stop-color="#ef4444"/><stop offset="100%" stop-color="#b91c1c"/></linearGradient></defs>
@@ -1357,30 +1357,30 @@ html body #p5 .c5e-tile{padding-bottom:0}
   </div>
 </div>
 
-<script src="c5_icons.js?v=269" defer></script>
-<script src="c5_item_icons.js?v=269" defer></script>
-<script src="c5_skill_icons.js?v=269" defer></script>
-<script src="c5_calc.js?v=269" defer></script>
-<script src="c5_hero.js?v=269" defer></script>
+<script src="c5_icons.js?v=270" defer></script>
+<script src="c5_item_icons.js?v=270" defer></script>
+<script src="c5_skill_icons.js?v=270" defer></script>
+<script src="c5_calc.js?v=270" defer></script>
+<script src="c5_hero.js?v=270" defer></script>
 <!-- 전직업 육성·극딜·시퀀스 데이터 (병렬 3트랙 산출물) + 하위 전직 → 최종 직업 매핑 -->
-<script src="c5_jobs_data.js?v=269" defer></script>
-<script src="c5_jobs_p2.js?v=269" defer></script>
-<script src="c5_jobs_p3.js?v=269" defer></script>
-<script src="c5_jobs_hexa.js?v=269" defer></script>
+<script src="c5_jobs_data.js?v=270" defer></script>
+<script src="c5_jobs_p2.js?v=270" defer></script>
+<script src="c5_jobs_p3.js?v=270" defer></script>
+<script src="c5_jobs_hexa.js?v=270" defer></script>
 <!-- 환산·보스컷 엔진 (다꺼 스펙 & 환산의 core.js 그대로) + 이 앱 연동 모듈 -->
-<script src="job_cuts_extra.js?v=269" defer></script>
-<script src="class_coef_extra.js?v=269" defer></script>
-<script src="core.js?v=269" defer></script>
-<script src="c5_spec.js?v=269" defer></script>
+<script src="job_cuts_extra.js?v=270" defer></script>
+<script src="class_coef_extra.js?v=270" defer></script>
+<script src="core.js?v=270" defer></script>
+<script src="c5_spec.js?v=270" defer></script>
 <!-- 목표 티어·패스 → 추천 장비/로드맵 프로필 (2·5탭 공용) -->
-<script src="c5_goal.js?v=269" defer></script>
-<script src="c5_tab_dash.js?v=269" defer></script>
-<script src="c5_gh_nexon.js?v=269" defer></script>
-<script src="c5_tab_road.js?v=269" defer></script>
-<script src="c5_janus_imgs.js?v=269" defer></script>
-<script src="c5_janus_imgs2.js?v=269" defer></script>
-<script src="c5_janus_imgs3.js?v=269" defer></script>
-<script src="c5_tab_rest.js?v=269" defer></script>
+<script src="c5_goal.js?v=270" defer></script>
+<script src="c5_tab_dash.js?v=270" defer></script>
+<script src="c5_gh_nexon.js?v=270" defer></script>
+<script src="c5_tab_road.js?v=270" defer></script>
+<script src="c5_janus_imgs.js?v=270" defer></script>
+<script src="c5_janus_imgs2.js?v=270" defer></script>
+<script src="c5_janus_imgs3.js?v=270" defer></script>
+<script src="c5_tab_rest.js?v=270" defer></script>
 <script>
 (function(){
 "use strict";
@@ -3731,7 +3731,7 @@ function paintDday(){
     if (htEl) htEl.textContent = "메이플 가이드";
     var hlgEl = document.getElementById('hlogo');
     if (hlgEl) {
-      hlgEl.src = "assets/icon-192.png?v=269";
+      hlgEl.src = "assets/icon-192.png?v=270";
       hlgEl.alt = "메이플 가이드";
     }
     try { document.title = "메이플 가이드"; } catch (eDT) {}
@@ -8917,7 +8917,7 @@ if (window.CH5) {
     try {
       var shSt = document.createElement("style");
       shSt.id = "c5-sh-style";
-      shSt.textContent = ".c5d-diag-list,.c5d-chipw-scroll,.c5m-box{scrollbar-width:thin;scrollbar-color:#64748b #171717}.c5d-diag-list::-webkit-scrollbar,.c5d-chipw-scroll::-webkit-scrollbar,.c5m-box::-webkit-scrollbar{width:5px;display:block}.c5d-diag-list::-webkit-scrollbar-track,.c5d-chipw-scroll::-webkit-scrollbar-track,.c5m-box::-webkit-scrollbar-track{background:#171717;border-radius:99px}.c5d-diag-list::-webkit-scrollbar-thumb,.c5d-chipw-scroll::-webkit-scrollbar-thumb,.c5m-box::-webkit-scrollbar-thumb{background:#64748b;border-radius:99px}.c5-sh-fade{position:sticky;bottom:-1px;left:0;right:0;height:26px;margin-top:-26px;background:linear-gradient(180deg,rgba(17,17,17,0),rgba(17,17,17,.94) 76%);pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;font-size:10px;font-weight:700;color:#94a3b8;z-index:2;transition:opacity .15s ease}.c5-sh-fade.hide{opacity:0;display:none}.c5-sh-fade.at-end{opacity:0}";
+      shSt.textContent = ".c5d-diag-list,.c5d-chipw-scroll,.c5m-box{scrollbar-width:thin;scrollbar-color:#64748b #171717}.c5d-diag-list::-webkit-scrollbar,.c5d-chipw-scroll::-webkit-scrollbar,.c5m-box::-webkit-scrollbar{width:5px;display:block}.c5d-diag-list::-webkit-scrollbar-track,.c5d-chipw-scroll::-webkit-scrollbar-track,.c5m-box::-webkit-scrollbar-track{background:#171717;border-radius:99px}.c5d-diag-list::-webkit-scrollbar-thumb,.c5d-chipw-scroll::-webkit-scrollbar-thumb,.c5m-box::-webkit-scrollbar-thumb{background:#64748b;border-radius:99px}.c5-sh-fade{position:sticky;bottom:-1px;left:0;right:0;height:32px;margin-top:-32px;background:linear-gradient(to top,rgba(11,11,13,.92) 0%,rgba(11,11,13,.55) 55%,rgba(11,11,13,0) 100%);pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:10px;font-weight:700;color:#dbe3ef;text-shadow:0 1px 3px rgba(0,0,0,.95);z-index:2;transition:opacity .15s ease}.c5-sh-fade.hide{opacity:0;display:none}.c5-sh-fade.at-end{opacity:0}";
       document.head.appendChild(shSt);
       var syncShEl = function(el){
         if (!el) return;
@@ -8958,11 +8958,10 @@ if (window.CH5) {
             var list = ws[i].querySelector(".c5d-diag-list"), fade = ws[i].querySelector("[data-diag-fade]");
             if (!list || !fade) continue;
             var overflow = (list.scrollHeight - list.clientHeight) > 8;
+            /* v270 — 오버레이 힌트: 8px 초과로 더 스크롤할 내용이 있을 때만 보이고 맨 아래 닿으면 opacity 0 */
+            var remain = (list.scrollHeight - list.scrollTop - list.clientHeight) > 8;
             fade.classList.toggle("hide", !overflow);
-            var atEnd = (list.scrollTop + list.clientHeight) >= (list.scrollHeight - 8);
-            fade.classList.toggle("at-end", atEnd);
-            /* v190 — 페이드 문구는 목록 아래 별도 줄 · 목록 아래쪽 흐림(mask)은 더 볼 내용이 있을 때만(최하단 도달 시 해제) */
-            ws[i].classList.toggle("has-more", overflow && !atEnd);
+            fade.classList.toggle("at-end", !remain);
             if (!list.__c5DiagFadeBound) {
               list.__c5DiagFadeBound = true;
               list.addEventListener("scroll", function(){ try { kickSh(); } catch (e) {} }, { passive: true });

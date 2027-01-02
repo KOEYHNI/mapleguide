@@ -1,6 +1,6 @@
 const BASE = "https://open.api.nexon.com/maplestory/v1/";
 const CACHE_TTL = 180;
-const CACHE_PATH = "/__ch5_cache/v13/char";   /* v269 — soul_name 정규화(위대한 메이린의) · cut 0 유지 */   /* v215 — title_presetN 빈 프리셋 2·3 → 1번 프리셋 칭호 연동 (v198: guild_skill 에 guild_noblesse_skill 4종도 합침 · v186: 칭호 만료 일시 포함) */
+const CACHE_PATH = "/__ch5_cache/v14/char";   /* v270 — 소울 잠재능력(증폭)·소울 고정 공마(spad/smad/sact) 패스스루 */   /* v215 — title_presetN 빈 프리셋 2·3 → 1번 프리셋 칭호 연동 (v198: guild_skill 에 guild_noblesse_skill 4종도 합침 · v186: 칭호 만료 일시 포함) */
 
 /* 넥슨 호출 타임아웃·재시도 (spec.js 와 같은 규칙) */
 const NX_TIMEOUT_MS = 8000;
@@ -450,6 +450,21 @@ function slimItems(rawItems) {
     /* v155 — 인게임 툴팁 색 분해용 예외 옵션·소울 */
     if (exc && Object.keys(exc).length) row.exc = exc;
     if (it.soul_name) row.soul = [soulBaseName(it.soul_name), it.soul_option || ""];
+    /* v270 — 소울 고정 공마(공격력/마력 +N)와 소울 잠재능력(증폭)
+       · soul_pad/soul_mad 는 item_total_option 에 들어가지 않는 별도 필드(2027-01-02 실 API 확인)
+       · soul_potential_* 는 무기 잠재(p1~q3)와 같은 파이프라인으로 넘겨요 */
+    {
+      const spad = intVal(it.soul_pad), smad = intVal(it.soul_mad);
+      if (spad) row.spad = spad;
+      if (smad) row.smad = smad;
+      if (it.soul_active != null && it.soul_active !== "") row.sact = String(it.soul_active) === "1" ? 1 : 0;
+      const spg = String(it.soul_potential_grade || "").trim();
+      if (spg) row.spg = spg;
+      const spa = intVal(it.soul_potential_amplified_grade);
+      if (spa > 0) row.spa = spa;
+      const sks = ["soul_potential_option_1", "soul_potential_option_2", "soul_potential_option_3"];
+      for (let si = 0; si < 3; si++) { const sv = it[sks[si]]; if (sv) row["sp" + (si + 1)] = sv; }
+    }
     const srl = intVal(it.special_ring_level);
     if (srl) row.srl = srl;
     for (const k of [
@@ -544,6 +559,7 @@ function publicItems(slim) {
   const keep = ["slot", "name", "star", "pot", "addpot", "lv", "srl", "icon", "part",
     "base", "add", "etc", "sfopt", "total", "up", "upable", "resil", "cut", "gold",
     "p1", "p2", "p3", "q1", "q2", "q3", "exc", "soul", "desc",
+    "spad", "smad", "sact", "spg", "spa", "sp1", "sp2", "sp3",
     "date_option_expire", "date_expire"];
   const out = [];
   for (const it of slim || []) {
@@ -552,6 +568,8 @@ function publicItems(slim) {
       const v = it[k];
       /* v269 — cut(가위 사용 가능 횟수)은 0 도 의미 있는 값이라 따로 남겨요(0회 포함) */
       if (k === "cut") { if (v != null && v !== "") row.cut = v; continue; }
+      /* v270 — sact(소울 활성 0/1)도 0 이 의미 있는 값 */
+      if (k === "sact") { if (v != null && v !== "") row.sact = v; continue; }
       if (v != null && v !== "" && v !== 0) row[k] = v;
     }
     out.push(row);

@@ -39,7 +39,7 @@ NEXON_KEY = (
     "9fb6017f155e789f55281d7b576931b6"
 )
 
-CACHE_VER = "ch5-v18"         # v269: soul_name 정규화(…의) · cut 0 유지 · v215: 프리셋 2·3 빈 칭호 → 1번 프리셋 칭호 연동 · v198: guild_skill 에 guild_noblesse_skill 4종 패시브 합침 · v186: 칭호 만료 일시(date_option_expire·date_expire) 포함
+CACHE_VER = "ch5-v19"         # v270: 소울 잠재능력(증폭)·소울 고정 공마(spad/smad/sact) 패스스루 · v269: soul_name 정규화(…의) · cut 0 유지 · v215: 프리셋 2·3 빈 칭호 → 1번 프리셋 칭호 연동 · v198: guild_skill 에 guild_noblesse_skill 4종 패시브 합침 · v186: 칭호 만료 일시(date_option_expire·date_expire) 포함
 CACHE_TTL = int(os.environ.get("CH5_CACHE_TTL", "900"))
 DATA_DIR = os.environ.get("DATA_DIR") or os.getcwd()
 
@@ -525,6 +525,27 @@ def _slim_items(raw_items):
                 row["soul"] = [_soul_base_name(_soul), it.get("soul_option") or ""]
         except Exception:
             pass
+        # v270 — 소울 고정 공마(공격력/마력 +N)와 소울 잠재능력(증폭)
+        try:
+            _spad, _smad = _int(it.get("soul_pad")), _int(it.get("soul_mad"))
+            if _spad:
+                row["spad"] = _spad
+            if _smad:
+                row["smad"] = _smad
+            if it.get("soul_active") is not None and it.get("soul_active") != "":
+                row["sact"] = 1 if str(it.get("soul_active")) == "1" else 0
+            _spg = str(it.get("soul_potential_grade") or "").strip()
+            if _spg:
+                row["spg"] = _spg
+            _spa = _int(it.get("soul_potential_amplified_grade"))
+            if _spa > 0:
+                row["spa"] = _spa
+            for _si, _sk in enumerate(("soul_potential_option_1", "soul_potential_option_2", "soul_potential_option_3"), 1):
+                _sv = it.get(_sk)
+                if _sv:
+                    row["sp%d" % _si] = _sv
+        except Exception:
+            pass
         srl = _int(it.get("special_ring_level"))
         if srl:
             row["srl"] = srl
@@ -639,6 +660,7 @@ def _public_items(slim):
     keep = ("slot", "name", "star", "pot", "addpot", "lv", "srl", "icon", "part",
             "base", "add", "etc", "sfopt", "total", "up", "upable", "resil", "cut", "gold",
             "p1", "p2", "p3", "q1", "q2", "q3", "exc", "soul", "desc",
+            "spad", "smad", "sact", "spg", "spa", "sp1", "sp2", "sp3",
             "date_option_expire", "date_expire")
     out = []
     for it in (slim or []):
@@ -646,6 +668,9 @@ def _public_items(slim):
         # v269 — cut(가위 사용 가능 횟수)은 0 도 의미 있는 값이라 따로 유지
         if it.get("cut") is not None and it.get("cut") != "":
             row["cut"] = it.get("cut")
+        # v270 — sact(소울 활성 0/1)도 0 이 의미 있는 값
+        if it.get("sact") is not None and it.get("sact") != "":
+            row["sact"] = it.get("sact")
         out.append(row)
     return out
 

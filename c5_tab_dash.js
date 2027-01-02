@@ -1845,7 +1845,7 @@
   function minimalCard(){
     var h = '<section class="c5d-sec c5d-sec-first c5d-minsec" aria-label="캐릭터 검색">'
       + '<div class="c5d-mincard">'
-      + '<img class="c5d-minlogo" src="assets/icon-192.png?v=269" alt="메이플 가이드" aria-hidden="true">'
+      + '<img class="c5d-minlogo" src="assets/icon-192.png?v=270" alt="메이플 가이드" aria-hidden="true">'
       + '<h2 class="c5d-minttl">닉네임을 검색해 시작해요</h2>'
       + '<div class="c5d-minform">'
       + '<input type="text" class="c5d-mininp" id="mnick" name="mnick" placeholder="캐릭터 닉네임" autocomplete="off" spellcheck="false" maxlength="24" enterkeyhint="search" aria-label="캐릭터 닉네임"'
@@ -4534,7 +4534,7 @@
       + sectionHead("🛡️", "히어로 세팅",
         (job.title ? esc(job.title) + " · " : "") + "6차 코어 추천 · 5차 코어 강화 · 강화 순서 · 링크 · 극딜",
         '<span class="c5d-tag">최신 패치 반영</span>')
-      + '<div class="c5d-hero-basis">' + esc(meta.basis || "") + "</div>"
+      + (meta.basis ? '<div class="c5d-hero-basis">' + esc(meta.basis) + "</div>" : "")
       + (B.data ? "" : '<div class="c5d-note">닉네임을 등록하지 않아 <b>히어로</b> 기준으로 보여줘요. 다른 직업을 등록하면 그 직업에 맞게 바뀌어요.</div>');
     /* 36차 — 위에서부터: 6차 코어 → 6차 강화 순서 → 어빌리티 → 링크 → 극딜 → 5차 코강(접힘, 맨 아래)
        사용자 지시: "6차 코어/6차 강화 순서/다음에 올릴 6차 코어를 맨 위로", "5차 코강은 접어서 아래로" */
@@ -7078,17 +7078,17 @@
     ".c5d-gloss div{font-size:9.5px;line-height:1.4;color:#9aa2b4;min-width:0;overflow-wrap:anywhere}",
     ".c5d-gloss b{color:#dfe4ee;font-weight:800;margin-right:4px}",
     /* 오늘의 코멘트 목록 — 길어지면 200px 안에서 스크롤 */
-    ".c5d-diag-list{max-height:200px;overflow-y:auto;padding-right:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#3f3f3f transparent}",
+    ".c5d-diag-list{max-height:200px;overflow-y:auto;padding-right:4px;padding-bottom:30px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#3f3f3f transparent}",   /* v270 — 하단 오버레이 힌트가 마지막 줄을 가리지 않게 padding-bottom 30 */
     ".c5d-diag-list::-webkit-scrollbar{width:5px}",
     ".c5d-diag-list::-webkit-scrollbar-thumb{background:#3f3f3f;border-radius:99px}",
     /* v159 — 오늘의 코멘트 3칸 높이 유지 + 4개 이상 넘칠 때만 «▾ 아래로 스크롤해서 더 보기» (아이템 탭과 같은 페이드)
        v190 — 페이드 문구가 본문 마지막 줄 위에 겹치던 문제: 아래쪽 흐림은 목록 mask 로만 주고,
        문구는 목록 아래 별도 줄로 내려 본문과 겹치지 않게 함(최하단 도달 시 .at-end 로 페이드·문구 숨김) */
     ".c5d-diag-wrap{position:relative;min-width:0}",
-    ".c5d-diag-wrap.has-more .c5d-diag-list{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 calc(100% - 22px),rgba(0,0,0,0) 100%)}",
-    ".c5d-diag-fade{display:flex;align-items:center;justify-content:center;min-height:14px;margin-top:2px;font-size:10px;font-weight:700;line-height:1.4;color:#94a3b8;pointer-events:none;transition:opacity .15s ease}",
+    /* v270 — 오늘의 코멘트 힌트도 아이템 탭과 같은 «투명 오버레이 + 아래 그라디언트 그림자 + text-shadow» 통일(스크롤 박스 높이·글자 흐름에 영향 0) */
+    ".c5d-diag-fade{position:absolute;left:0;right:0;bottom:0;height:34px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font-size:10px;font-weight:700;line-height:1.4;color:#dbe3ef;text-shadow:0 1px 3px rgba(0,0,0,.95);background:linear-gradient(to top,rgba(11,11,13,.92) 0%,rgba(11,11,13,.55) 55%,rgba(11,11,13,0) 100%);pointer-events:none;transition:opacity .15s ease;z-index:2;box-sizing:border-box}",
     ".c5d-diag-fade.at-end{opacity:0}",
-    ".c5d-diag-fade.hide{display:none}",
+    ".c5d-diag-fade.hide{opacity:0;display:none}",
     /* 시즌 캘린더 — 오늘의 코멘트 아래 컴팩트 액션 행 */
     ".c5d-calsec{margin-top:8px}",
     ".c5d-calrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#141414;border:1px solid #292929;border-radius:11px;padding:8px 10px;min-width:0}",
@@ -9393,6 +9393,47 @@
     if (!/의$/.test(v)) v += '의';
     return v;
   }
+  /* v270 — 소울 옵션 줄: soul_option(예: 마력 +3%) + 소울 고정 공마(soul_pad/soul_mad → 공격력/마력 +20).
+     · soul_option 안에 이미 같은 고정 공마가 들어 있으면 중복으로 적지 않아요. */
+  function eqSoulOptText(it) {
+    if (!it) return '';
+    var opt = (it.soul && it.soul.length && it.soul[1]) ? String(it.soul[1]) : '';
+    var pad = eqNum(it.spad), mad = eqNum(it.smad), parts = [];
+    if (opt) parts.push(opt);
+    if (pad || mad) {
+      var flat = (pad && mad)
+        ? (pad === mad ? '공격력/마력 +' + pad : '공격력 +' + pad + ', 마력 +' + mad)
+        : (pad ? '공격력 +' + pad : '마력 +' + mad);
+      var dup = false;
+      if (opt) {
+        if (pad && mad && pad === mad && opt.indexOf('공격력/마력 +' + pad) >= 0) dup = true;
+        else if (pad && !mad && opt.indexOf('공격력 +' + pad) >= 0) dup = true;
+        else if (mad && !pad && opt.indexOf('마력 +' + mad) >= 0) dup = true;
+        else if (pad && mad && pad !== mad && opt.indexOf('공격력 +' + pad) >= 0 && opt.indexOf('마력 +' + mad) >= 0) dup = true;
+      }
+      if (!dup) parts.push(flat);
+    }
+    return parts.join(', ');
+  }
+  /* v270 — 소울 잠재능력(소울 증폭) 블록 — 장비 툴팁 인게임 구조(IMG_5231):
+     「소울 잠재능력 : 레전드리 (증폭 4단계)」 + 옵션 1~3줄. 데이터 없으면 그리지 않아요. */
+  function eqSoulPotHtml(it) {
+    if (!it) return '';
+    var spg = String(it.spg || '').trim(), lines = [], i;
+    var sk = ['sp1', 'sp2', 'sp3'];
+    for (i = 0; i < 3; i++) if (it[sk[i]]) lines.push(String(it[sk[i]]));
+    if (!spg && !lines.length) return '';
+    var gk = eqGradeKey(spg), gc = eqGradeChar(spg), spa = eqNum(it.spa);
+    var head = '소울 잠재능력' + (spg ? ' : ' + spg : '') + (spa > 0 ? ' (증폭 ' + spa + '단계)' : '');
+    var h = '<div class="c5d-eqt-dash"></div><div class="c5d-eqt-pot c5d-eqt-soulpot' + (gk ? ' g-' + gk : '') + '">'
+      + '<div class="c5d-eqt-hd' + (gk ? ' g-' + gk : '') + '">'
+      + (gc ? '<i class="c5d-eqt-sqd ' + gc + '">' + gc + '</i>' : '') + '<span>' + esc(head) + '</span></div>';
+    for (i = 0; i < lines.length; i++) {
+      h += '<div class="c5d-eqt-line' + (gk ? ' g-' + gk : '') + '"><i class="c5d-eqt-bul"></i><span>' + esc(lines[i]) + '</span></div>';
+    }
+    h += '</div>';
+    return h;
+  }
   function eqItemOfNamed(items, names) {
     var list = items || [], i, j;
     for (j = 0; j < names.length; j++) for (i = 0; i < list.length; i++) if (String((list[i] || {}).slot || '') === names[j]) return list[i];
@@ -9843,9 +9884,11 @@
     h += eqPotBlockHtml(it, '잠재능력', pots);
     h += eqPotBlockHtml(it, '에디셔널 잠재능력', apots);
     if (soulBase) {
+      var soulOpt = eqSoulOptText(it);
       h += '<div class="c5d-eqt-dash"></div><div class="c5d-eqt-soulline">' + esc(soulBase) + ' 소울 적용</div>'
-        + (soul[1] ? '<div class="c5d-eqt-line"><i class="c5d-eqt-bul"></i><span>' + esc(soul[1]) + '</span></div>' : '');
+        + (soulOpt ? '<div class="c5d-eqt-line"><i class="c5d-eqt-bul"></i><span>' + esc(soulOpt) + '</span></div>' : '');
     }
+    h += eqSoulPotHtml(it);
     h += '<div class="c5d-eqt-foot"><button type="button" class="c5d-eqt-closebtn" onclick="if(window.C5_TAB_DASH&&window.C5_TAB_DASH.eqTipClose)window.C5_TAB_DASH.eqTipClose()">닫기</button></div>';
     return h;
   }

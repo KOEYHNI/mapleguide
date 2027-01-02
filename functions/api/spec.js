@@ -313,6 +313,19 @@ function potSum(it) {
   return o;
 }
 
+/* v270 — char.js 와 같은 소울 이름 정규화(항상 '…의') */
+function soulBaseName(s) {
+  let v = String(s == null ? "" : s).trim();
+  for (let k = 0; k < 3; k++) {
+    const before = v;
+    v = v.replace(/\s*적용\s*$/, "").replace(/\s*소울\s*$/, "").trim();
+    if (v === before) break;
+  }
+  if (!v) return "";
+  if (!/의$/.test(v)) v += "의";
+  return v;
+}
+
 function slimItems(rawItems) {
   const out = [];
   for (const it of rows(rawItems)) {
@@ -340,6 +353,20 @@ function slimItems(rawItems) {
       total: tot
     };
     if (Object.keys(exc).length) row.exc = exc;
+    /* v270 — 소울 옵션·소울 잠재능력(증폭) 패스스루 — core.js RECON 이 잠재 줄과 같은 파이프라인으로 읽어요 */
+    if (it.soul_name) row.soul = [soulBaseName(it.soul_name), it.soul_option || ""];
+    {
+      const spad = intVal(it.soul_pad), smad = intVal(it.soul_mad);
+      if (spad) row.spad = spad;
+      if (smad) row.smad = smad;
+      if (it.soul_active != null && it.soul_active !== "") row.sact = String(it.soul_active) === "1" ? 1 : 0;
+      const spg = String(it.soul_potential_grade || "").trim();
+      if (spg) row.spg = spg;
+      const spa = intVal(it.soul_potential_amplified_grade);
+      if (spa > 0) row.spa = spa;
+      const sks = ["soul_potential_option_1", "soul_potential_option_2", "soul_potential_option_3"];
+      for (let si = 0; si < 3; si++) { const sv = it[sks[si]]; if (sv) row["sp" + (si + 1)] = sv; }
+    }
     const srl = intVal(it.special_ring_level);
     if (srl) row.srl = srl;
     for (const k of [

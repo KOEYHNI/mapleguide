@@ -2067,6 +2067,15 @@ const CLASS_COEF_RECON = {
         /* 잠재 줄 (p1~p3 · q1~q3) */
         var pk = ['p1', 'p2', 'p3', 'q1', 'q2', 'q3'];
         for (k = 0; k < pk.length; k++) if (it[pk[k]]) addItemPot(String(it[pk[k]]), R);
+        /* v270 — 소울 잠재능력(증폭) 줄(sp1~sp3)도 같은 잠재 파서로 반영.
+         *  · soul_pad/soul_mad 는 item_total_option 에 포함되지 않는 별도 필드라(2027-01-02 실 API 확인:
+         *    뢰잔 제네시스 투핸드소드 total.attack_power 875 = 340+210+72+253, soul_pad 20 별도) 이중 계상이 없어요.
+         *  · soul_option(공격력 +3% 등)은 종전부터 RECON 에 넣지 않았고 v270 도 그대로 둬요(기존 캘리브레이션 유지).
+         *  · sact=0(소울 비활성)이면 소울 잠재 줄을 건너뜁니다 — 소울 비활성 실응답 사례는 아직 없어 추론값이에요. */
+        if (it.sact !== 0) {
+          var spk = ['sp1', 'sp2', 'sp3'];
+          for (k = 0; k < spk.length; k++) if (it[spk[k]]) addItemPot(String(it[spk[k]]), R);
+        }
       }
       /* 세트 효과 — v197: 세트 개수를 인게임 «장착 프리셋»(API total_set_count)이 아니라
        *  이 조합의 장비 프리셋 아이템에서 다시 세요. 장착이 사냥 P1 이면 API 개수는 사냥 기준이라
@@ -3426,15 +3435,25 @@ const CLASS_COEF_RECON = {
       rows.push({ key: key, label: label, value: v, fill: Math.max(0, Math.min(100, fill)) });
     }
     const atkTag = isMag ? '마력%' : '공마%';
-    const atk12Raw = 12 * atkB / aTot;                        /* +공마 12% 의 상대 상승(%) */
-    const gainBoss40 = 40 * 100 / Math.max(1, 100 + boss + dmg);
-    const boss40v = atk12Raw > 0 ? (12 * gainBoss40 / atk12Raw) : 0;
+    /* v270 — 공마% 등가 환산을 환산 엔진과 같은 지수 채널로 계산해요.
+     *  · 환산 = (스탯·공마 비율)^exp × (보공·방무·크렀 비율)^CONV_B_MULT — convGain·outOf 와 같은 식
+     *  · +공마 x%p 의 공격력 비율 = 1 + (x/100)·(기본공마/총공마) — aTot = rc.atk.total, atkB = rc.atk.basic
+     *  · 종전에는 선형 비율(12·gain/atk12Raw)로 비교해 보공·방무 4종이 환산 지수 차이(exp 0.419 vs 0.476)
+     *    만큼 약 14% 낮게 나왔어요(maplescouter 1/3 뢰잔 실측 13.1/14.7/5.2/8.6 대비 11.4/12.8/4.4/7.3). */
+    const atkPerPct = atkB / aTot;                            /* +공마 1%p 당 공격력 비율 증가 */
+    const expK = CONV_B_MULT / exp;
+    function atkPctEquivOfGain(g) {                            /* FD 배율 +g(소수) 와 같은 환산 상승을 내는 공마%p */
+      return atkPerPct > 0 ? (Math.pow(1 + Math.max(0, g), expK) - 1) * 100 / atkPerPct : 0;
+    }
+    const gainBoss40 = 40 / Math.max(1, 100 + boss + dmg);     /* 보공 +40% 의 FD 배율 증가(소수) */
+    const boss40v = atkPctEquivOfGain(gainBoss40);
     pushMain('boss40', '보공 40%당 ' + atkTag, boss40v, EFF_MAIN_SCALE.boss40);
     pushMain('boss45', '보공 45%당 ' + atkTag, boss40v * 45 / 40, EFF_MAIN_SCALE.boss45);
     let rr = Math.max(0, Math.min(0.95, 1 - ign / 100));
     let rEff = Math.min(0.25, 0.083 * Math.pow(Math.max(1e-9, rr), 0.535));
     let gain380 = (1 - 3.8 * rEff * 0.6) / Math.max(0.05, 1 - 3.8 * rEff) - 1;
-    const ignAddV = atk12Raw > 0 ? (12 * gain380 * 100 / (0.795 * atk12Raw) * 0.94) : 0;
+    /* 방무 40% 계수: 같은 지수 채널로 바꾸고, 전직업 공통 보정(0.967/0.795)만 실측에 맞춥니다(직업별 상수 없음) */
+    const ignAddV = atkPctEquivOfGain(gain380) * (0.967 / 0.795);
     pushMain('ignAdd', '추가방무 40%당 ' + atkTag, ignAddV, EFF_MAIN_SCALE.ignAdd);
     pushMain('ignWear', '착용방무 40%당 ' + atkTag, ignAddV * 5 / 3, EFF_MAIN_SCALE.ignWear);
     const nineFlat = lv > 0 ? Math.floor(Math.min(300, lv) / 9) * 2 : 0;

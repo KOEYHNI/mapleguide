@@ -324,6 +324,18 @@
     }
     return best;
   }
+  /* v270 — char.js 와 같은 소울 이름 정규화(항상 '…의') */
+  function soulBaseName(s) {
+    var v = String(s == null ? "" : s).trim(), k, before;
+    for (k = 0; k < 3; k++) {
+      before = v;
+      v = v.replace(/\s*적용\s*$/, "").replace(/\s*소울\s*$/, "").trim();
+      if (v === before) break;
+    }
+    if (!v) return "";
+    if (!/의$/.test(v)) v += "의";
+    return v;
+  }
   function slimItems(rawItems) {
     var out = [], rawRows = rows(rawItems);
     for (var i = 0; i < rawRows.length; i++) {
@@ -351,6 +363,20 @@
         addpot: it.additional_potential_option_grade || "",
         total: tot
       };
+      /* v270 — 소울 옵션·소울 고정 공마·소울 잠재능력(증폭) */
+      if (it.soul_name) row.soul = [soulBaseName(it.soul_name), it.soul_option || ""];
+      {
+        var spad = intVal(it.soul_pad), smad = intVal(it.soul_mad);
+        if (spad) row.spad = spad;
+        if (smad) row.smad = smad;
+        if (it.soul_active != null && it.soul_active !== "") row.sact = String(it.soul_active) === "1" ? 1 : 0;
+        var spg = String(it.soul_potential_grade || "").trim();
+        if (spg) row.spg = spg;
+        var spa = intVal(it.soul_potential_amplified_grade);
+        if (spa > 0) row.spa = spa;
+        var sks = ["soul_potential_option_1", "soul_potential_option_2", "soul_potential_option_3"];
+        for (var si = 0; si < 3; si++) { var sv = it[sks[si]]; if (sv) row["sp" + (si + 1)] = sv; }
+      }
       var srl = intVal(it.special_ring_level);
       if (srl) row.srl = srl;
       var lineKeys = [
@@ -421,11 +447,13 @@
     var keep = ["slot", "name", "star", "pot", "addpot", "lv", "srl", "icon", "desc", "part",
       "base", "add", "etc", "sfopt", "total", "up", "upable", "resil", "cut", "gold",
       "p1", "p2", "p3", "q1", "q2", "q3", "exc", "soul",
+      "spad", "smad", "sact", "spg", "spa", "sp1", "sp2", "sp3",
       "date_option_expire", "date_expire"], out = [];
     for (var i = 0; i < (slim || []).length; i++) {
       var it = slim[i], row = {};
       for (var j = 0; j < keep.length; j++) {
         var k = keep[j], v = it[k];
+        if (k === "sact" || k === "cut") { if (v != null && v !== "") row[k] = v; continue; }
         if (v != null && v !== "" && v !== 0) row[k] = v;
       }
       out.push(row);
