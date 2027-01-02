@@ -16,12 +16,12 @@
 <meta name="color-scheme" content="dark">
 <title>메이플 가이드</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="icon" href="favicon.ico?v=270" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=270">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=270">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=270">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=270">
-<link rel="manifest" href="manifest.json?v=270">
+<link rel="icon" href="favicon.ico?v=271" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=271">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=271">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=271">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=271">
+<link rel="manifest" href="manifest.json?v=271">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="메이플 가이드">
@@ -1159,33 +1159,57 @@ body.c5-modal-open .ux-fab{opacity:0 !important;visibility:hidden !important;poi
 
 /* ════════════════════════════════════════════════════════════════
    v244 — 캐릭터 빠른 전환 칩 줄 (모든 탭 · 메뉴 탭 바 바로 밑)
-   · 다크 알약(#141414 · 1px #333 · radius 999px · 흰 글자) + 안쪽 ×
-   · 활성 캐릭터 칩만 빨간 테두리(#ef4444)로 또렷하게
-   · 한 줄 가로 스크롤(스크롤바 숨김) — 320/390/430px 가로 넘침 0
-   v245 — 이름표 알약 슬림화: 높이 38→24px · 글자 15→11px(메뉴 탭 12~14px 보다 작게) · 줄 여백 5/6px · gap 6px
+   v271 — 칩 키움(높이 32 · 글자 13 · 좌우 13 · 간격 8) · 평시 × 없음
+     · [칩…] ✎ 편집 — 마지막 칩 바로 옆(inline), 줄이 넘칠 때만 sticky right:0 + 왼쪽 페이드
+     · 편집 모드: [≡ 이름 ×] 드래그 순서 변경 · ↺ 되돌리기 · ✓ 저장(빨강) · 검빨 테마만
    ════════════════════════════════════════════════════════════════ */
 .qsw{width:100%;max-width:980px;margin:-6px auto 0;padding:0 0 10px;min-width:0}
 .qsw[hidden]{display:none!important}
-.qsw-row{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;min-width:0;width:100%;
+.qsw-row{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;min-width:0;width:100%;
   overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:1px 0}
 .qsw-row::-webkit-scrollbar{display:none;width:0;height:0}
-.qsw-pill{flex:0 0 auto;display:inline-flex;align-items:center;height:24px;min-height:0;
+.qsw-row.qsw-editing{flex-wrap:wrap;overflow-x:visible;row-gap:8px}
+.qsw-pill{flex:0 0 auto;display:inline-flex;align-items:center;height:32px;min-height:0;
   background:#141414;border:1px solid #333333;border-radius:999px;overflow:hidden;
   line-height:1;white-space:nowrap;box-sizing:border-box;transition:border-color .15s,background .15s}
 .qsw-pill button{min-height:0}
 #app .qsw-pill,#app .qsw-pill button{min-height:0}
 .qsw-pill.on{border-color:#ef4444;background:#1c1114;box-shadow:0 0 0 1px rgba(239,68,68,.26),0 0 6px rgba(239,68,68,.10)}
 .qsw-nm{-webkit-appearance:none;appearance:none;border:0;background:transparent;color:#ffffff;font-family:inherit;
-  font-size:11px;font-weight:600;letter-spacing:-.03em;line-height:1;padding:0 2px 0 9px;margin:0;
+  font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1;padding:0 13px;margin:0;
   height:100%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
   white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.qsw-x{-webkit-appearance:none;appearance:none;border:0;background:transparent;color:#838b9d;font-family:inherit;
-  font-size:11px;font-weight:500;line-height:1;padding:0 7px 0 2px;margin:0;
+.qsw-row.qsw-editing .qsw-pill{overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.qsw-row.qsw-editing .qsw-pill.qsw-dragging{border-color:#ef4444;background:#1c1114;opacity:.92;z-index:5;position:relative}
+.qsw-row.qsw-editing .qsw-nm{padding:0 6px;cursor:default}
+.qsw-h{-webkit-appearance:none;appearance:none;border:0;background:transparent;color:#9aa3b5;font-family:inherit;
+  font-size:14px;font-weight:700;line-height:1;padding:0 4px 0 12px;margin:0;height:100%;
+  display:inline-flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.qsw-x{-webkit-appearance:none;appearance:none;border:0;background:transparent;color:#9aa3b5;font-family:inherit;
+  font-size:13px;font-weight:600;line-height:1;padding:0 12px 0 4px;margin:0;
   height:100%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
   -webkit-tap-highlight-color:transparent}
-.qsw-pill.on .qsw-x{color:#b4bbc9}
-.qsw-nm:active,.qsw-x:active{background:rgba(255,255,255,.07)}
-.qsw-nm:focus-visible,.qsw-x:focus-visible{outline:2px solid rgba(239,68,68,.6);outline-offset:-2px}
+.qsw-pill.on .qsw-x{color:#d7dbe3}
+.qsw-nm:active,.qsw-x:active,.qsw-h:active{background:rgba(255,255,255,.07)}
+.qsw-nm:focus-visible,.qsw-x:focus-visible,.qsw-h:focus-visible,.qsw-btn:focus-visible{outline:2px solid rgba(239,68,68,.6);outline-offset:-2px}
+/* v271 — 편집·되돌리기·저장: 마지막 칩 바로 옆(inline) · 넘치는 줄에서만 편집 버튼 sticky right:0 + 왼쪽 페이드 */
+.qsw-btn{-webkit-appearance:none;appearance:none;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:32px;min-height:0;min-width:0;padding:0 11px;margin:0;border-radius:999px;border:1px solid #333333;
+  background:#141414;color:#e5e7eb;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1;
+  white-space:nowrap;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#app .qsw-btn{min-height:0;height:32px;padding:0 11px}
+.qsw-btn:active{background:#1f1f23}
+.qsw-btn svg{display:block;width:13px;height:13px;flex:0 0 auto}
+.qsw-edit{position:sticky;right:0;z-index:4}
+.qsw-undo{position:sticky;right:0;z-index:4;border-color:transparent;background:transparent;color:#cbd5e1;padding:0 6px}
+#app .qsw-undo{padding:0 6px}
+.qsw-save{border-color:#ef4444;background:#dc2626;color:#ffffff;padding:0 12px}
+#app .qsw-save{padding:0 12px}
+.qsw-save:active{background:#b91c1c}
+.qsw.has-overflow .qsw-row:not(.qsw-editing) .qsw-edit{background:#0b0b0d;border-color:#3a3a3f;padding-left:12px}
+#app .qsw.has-overflow .qsw-row:not(.qsw-editing) .qsw-edit{padding-left:12px}
+.qsw.has-overflow .qsw-row:not(.qsw-editing) .qsw-edit::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:22px;background:linear-gradient(to right,rgba(11,11,13,0),#0b0b0d);pointer-events:none}
 
 /* v268 — 6개 탭 하단 빈 공간 통일: 마지막 콘텐츠 ↔ MAPLE GUIDE 푸터 간격 20~28px (보스·아이템 탭 꼬리 여백 정리) */
 html body #p3 .c5r-sec:last-child > .c5r-card{padding-bottom:0}
@@ -1213,7 +1237,7 @@ html body #p5 .c5e-tile{padding:5px 8px 7px}
   <header class="hero">
     <div class="hhead">
       <div class="htitle">
-        <h1><img class="hlogo" id="hlogo" src="assets/icon-192.png?v=270" alt="메이플 가이드"><span id="htitle">메이플 가이드</span></h1>
+        <h1><img class="hlogo" id="hlogo" src="assets/icon-192.png?v=271" alt="메이플 가이드"><span id="htitle">메이플 가이드</span></h1>
         <span class="dday" id="dday">D-1</span>
       </div>
       <div class="hact">
@@ -1312,7 +1336,7 @@ html body #p5 .c5e-tile{padding:5px 8px 7px}
   <!-- v252 — 조회 중 중앙 원형 게이지 로딩창 (단계: 캐릭터 → 환산 → 기록 → 화면) -->
   <div class="c5lo-bd" id="c5loadov" hidden aria-hidden="true">
     <div class="c5lo-card" role="status" aria-live="polite" aria-atomic="true" aria-label="불러오는 중">
-      <img class="c5lo-leaf" src="assets/icon-192.png?v=270" alt="" aria-hidden="true">
+      <img class="c5lo-leaf" src="assets/icon-192.png?v=271" alt="" aria-hidden="true">
       <div class="c5lo-ring">
         <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
           <defs><linearGradient id="c5loGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fca5a5"/><stop offset="55%" stop-color="#ef4444"/><stop offset="100%" stop-color="#b91c1c"/></linearGradient></defs>
@@ -1357,30 +1381,30 @@ html body #p5 .c5e-tile{padding:5px 8px 7px}
   </div>
 </div>
 
-<script src="c5_icons.js?v=270" defer></script>
-<script src="c5_item_icons.js?v=270" defer></script>
-<script src="c5_skill_icons.js?v=270" defer></script>
-<script src="c5_calc.js?v=270" defer></script>
-<script src="c5_hero.js?v=270" defer></script>
+<script src="c5_icons.js?v=271" defer></script>
+<script src="c5_item_icons.js?v=271" defer></script>
+<script src="c5_skill_icons.js?v=271" defer></script>
+<script src="c5_calc.js?v=271" defer></script>
+<script src="c5_hero.js?v=271" defer></script>
 <!-- 전직업 육성·극딜·시퀀스 데이터 (병렬 3트랙 산출물) + 하위 전직 → 최종 직업 매핑 -->
-<script src="c5_jobs_data.js?v=270" defer></script>
-<script src="c5_jobs_p2.js?v=270" defer></script>
-<script src="c5_jobs_p3.js?v=270" defer></script>
-<script src="c5_jobs_hexa.js?v=270" defer></script>
+<script src="c5_jobs_data.js?v=271" defer></script>
+<script src="c5_jobs_p2.js?v=271" defer></script>
+<script src="c5_jobs_p3.js?v=271" defer></script>
+<script src="c5_jobs_hexa.js?v=271" defer></script>
 <!-- 환산·보스컷 엔진 (다꺼 스펙 & 환산의 core.js 그대로) + 이 앱 연동 모듈 -->
-<script src="job_cuts_extra.js?v=270" defer></script>
-<script src="class_coef_extra.js?v=270" defer></script>
-<script src="core.js?v=270" defer></script>
-<script src="c5_spec.js?v=270" defer></script>
+<script src="job_cuts_extra.js?v=271" defer></script>
+<script src="class_coef_extra.js?v=271" defer></script>
+<script src="core.js?v=271" defer></script>
+<script src="c5_spec.js?v=271" defer></script>
 <!-- 목표 티어·패스 → 추천 장비/로드맵 프로필 (2·5탭 공용) -->
-<script src="c5_goal.js?v=270" defer></script>
-<script src="c5_tab_dash.js?v=270" defer></script>
-<script src="c5_gh_nexon.js?v=270" defer></script>
-<script src="c5_tab_road.js?v=270" defer></script>
-<script src="c5_janus_imgs.js?v=270" defer></script>
-<script src="c5_janus_imgs2.js?v=270" defer></script>
-<script src="c5_janus_imgs3.js?v=270" defer></script>
-<script src="c5_tab_rest.js?v=270" defer></script>
+<script src="c5_goal.js?v=271" defer></script>
+<script src="c5_tab_dash.js?v=271" defer></script>
+<script src="c5_gh_nexon.js?v=271" defer></script>
+<script src="c5_tab_road.js?v=271" defer></script>
+<script src="c5_janus_imgs.js?v=271" defer></script>
+<script src="c5_janus_imgs2.js?v=271" defer></script>
+<script src="c5_janus_imgs3.js?v=271" defer></script>
+<script src="c5_tab_rest.js?v=271" defer></script>
 <script>
 (function(){
 "use strict";
@@ -3731,7 +3755,7 @@ function paintDday(){
     if (htEl) htEl.textContent = "메이플 가이드";
     var hlgEl = document.getElementById('hlogo');
     if (hlgEl) {
-      hlgEl.src = "assets/icon-192.png?v=270";
+      hlgEl.src = "assets/icon-192.png?v=271";
       hlgEl.alt = "메이플 가이드";
     }
     try { document.title = "메이플 가이드"; } catch (eDT) {}
@@ -5908,6 +5932,11 @@ var QS_MODAL_ID = 'c5qsm';
 var QS_MAX = 12;
 var _qsPending = '';
 var _qsSig = '';
+/* v271 — 편집 모드: 저장 전까지는 초안(_qsDraft)만 바꿔요 · ↺ 되돌리기 = 저장된 목록으로 초안 복원 · ✓ 저장 = ch5_qs_v1 커밋 */
+var _qsEditing = false;
+var _qsDraft = null;
+var _qsDrag = null;
+var QS_PENCIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg>';
 function qsList(){
   try {
     var o = JSON.parse(LS.get(QS_KEY) || '[]');
@@ -5956,17 +5985,40 @@ function qsToggle(name){
   return true;
 }
 function qsBarHtml(){
+  var cur = String(state.name || '').trim(), h = '', i, nm, on;
+  if (_qsEditing){
+    var d = (_qsDraft || []).slice(0);
+    for (i = 0; i < d.length; i++){
+      nm = d[i]; on = !!cur && nm === cur;
+      h += '<span class="qsw-pill' + (on ? ' on' : '') + '" data-qsname="' + esc(nm) + '">'
+        + '<span class="qsw-h" data-qsgrabbar="' + esc(nm) + '" title="끌어서 순서 변경" aria-hidden="true">≡</span>'
+        + '<span class="qsw-nm" data-qsnm="' + esc(nm) + '">' + esc(nm) + '</span>'
+        + '<button type="button" class="qsw-x" data-qsdel2="' + esc(nm) + '" aria-label="' + esc(nm) + ' 목록에서 빼기" title="목록에서 빼기">×</button>'
+        + '</span>';
+    }
+    h += '<button type="button" class="qsw-btn qsw-undo" data-qsundo="1" aria-label="되돌리기" title="편집 전 목록으로 되돌리기">↺ 되돌리기</button>'
+      + '<button type="button" class="qsw-btn qsw-save" data-qssave="1" aria-label="저장" title="즐겨찾기 저장">✓ 저장</button>';
+    return h;
+  }
   var a = qsList();
   if (!a.length) return '';
-  var cur = String(state.name || '').trim(), h = '', i, nm, on;
   for (i = 0; i < a.length; i++){
     nm = a[i]; on = !!cur && nm === cur;
-    h += '<span class="qsw-pill' + (on ? ' on' : '') + '">'
+    h += '<span class="qsw-pill' + (on ? ' on' : '') + '" data-qsname="' + esc(nm) + '">'
       + '<button type="button" class="qsw-nm" data-qssw="' + esc(nm) + '"' + (on ? ' aria-current="true"' : '') + ' title="' + esc(nm) + ' 전환">' + esc(nm) + '</button>'
-      + '<button type="button" class="qsw-x" data-qsdel="' + esc(nm) + '" aria-label="' + esc(nm) + ' 목록에서 삭제" title="목록에서 삭제">×</button>'
       + '</span>';
   }
+  h += '<button type="button" class="qsw-btn qsw-edit" data-qsedit="1" aria-label="즐겨찾기 편집" title="즐겨찾기 편집">' + QS_PENCIL_SVG + '<span>편집</span></button>';
   return h;
+}
+function qsSyncOverflow(){
+  try {
+    var bar = document.getElementById('qsw'), row = document.getElementById('qswrow');
+    if (!bar || !row) return false;
+    var over = !bar.hidden && !_qsEditing && (row.scrollWidth > row.clientWidth + 1);
+    if (over) bar.classList.add('has-overflow'); else bar.classList.remove('has-overflow');
+    return over;
+  } catch (e) { return false; }
 }
 function paintQsBar(){
   try {
@@ -5974,11 +6026,16 @@ function paintQsBar(){
     var row = document.getElementById('qswrow');
     if (!bar || !row) return;
     var h = qsBarHtml();
-    if (h !== _qsSig){ _qsSig = h; row.innerHTML = h; }
+    if (h !== _qsSig){
+      _qsSig = h;
+      row.innerHTML = h;
+      row.className = 'qsw-row' + (_qsEditing ? ' qsw-editing' : '');
+    }
     bar.hidden = !h;
-    if (!h) return;
-    /* 활성 칩이 가로로 가려졌으면 그 칩이 보이게만 옆으로 밀어요(세로 스크롤은 건드리지 않음) */
-    try {
+    if (!h){ qsSyncOverflow(); return; }
+    qsSyncOverflow();
+    /* 활성 칩이 가로로 가려졌으면 그 칩이 보이게만 옆으로 밀어요(세로 스크롤은 건드리지 않음 · 편집 모드는 줄바꿈) */
+    if (!_qsEditing) try {
       var onEl = row.querySelector ? row.querySelector('.qsw-pill.on') : null;
       if (onEl && typeof row.scrollLeft === 'number' && row.getBoundingClientRect && onEl.getBoundingClientRect && row.clientWidth){
         var rr = row.getBoundingClientRect(), or = onEl.getBoundingClientRect();
@@ -5987,6 +6044,88 @@ function paintQsBar(){
       }
     } catch (eSc) {}
   } catch (e) {}
+}
+/* v271 — 편집 모드 시작/되돌리기/빼기/저장 · 초안(qsDraft)만 바꾸고 저장 때만 ch5_qs_v1 기록 */
+function qsEditStart(){
+  _qsEditing = true; _qsDraft = qsList(); _qsDrag = null; _qsSig = '';
+  paintQsBar();
+  return true;
+}
+function qsEditUndo(){
+  _qsDraft = qsList(); _qsDrag = null; _qsSig = '';
+  paintQsBar();
+  return true;
+}
+function qsEditRemove(name){
+  name = String(name || '').trim();
+  if (!_qsEditing || !_qsDraft || !name) return false;
+  var out = [], hit = false, i;
+  for (i = 0; i < _qsDraft.length; i++){ if (_qsDraft[i] === name) { hit = true; continue; } out.push(_qsDraft[i]); }
+  if (hit){ _qsDraft = out; _qsSig = ''; paintQsBar(); }
+  return hit;
+}
+function qsEditSave(){
+  if (!_qsEditing) return false;
+  var arr = (_qsDraft || []).slice(0, QS_MAX);
+  qsWrite(arr);
+  _qsEditing = false; _qsDraft = null; _qsDrag = null; _qsSig = '';
+  try { paint(); } catch (eP) {}
+  paintQsBar();
+  try { setHint('즐겨찾기를 저장했어요'); } catch (eH) {}
+  return true;
+}
+function onQsDown(e){
+  if (!_qsEditing) return;
+  var t = e && e.target;
+  if (!t || !t.closest) return;
+  if (t.closest('[data-qsdel2]') || t.closest('.qsw-btn')) return;
+  var pill = t.closest('.qsw-pill[data-qsname]');
+  if (!pill) return;
+  var nm = String(pill.getAttribute('data-qsname') || '').trim();
+  if (!nm) return;
+  _qsDrag = { name: nm };
+  try { pill.classList.add('qsw-dragging'); } catch (e0) {}
+  try { if (e.cancelable && e.preventDefault) e.preventDefault(); } catch (e1) {}
+}
+function onQsMove(e){
+  if (!_qsEditing || !_qsDrag || !_qsDraft) return;
+  try { if (e.cancelable && e.preventDefault) e.preventDefault(); } catch (e0) {}
+  var row = document.getElementById('qswrow');
+  if (!row || !row.querySelectorAll) return;
+  var pills = row.querySelectorAll('.qsw-pill[data-qsname]');
+  if (!pills || pills.length < 2) return;
+  var from = _qsDraft.indexOf(_qsDrag.name);
+  if (from < 0) return;
+  var px = e.clientX, py = e.clientY, best = -1, bestD = 1e12, i;
+  for (i = 0; i < pills.length; i++){
+    var rc = pills[i].getBoundingClientRect();
+    var dx = px - (rc.left + rc.width / 2), dy = py - (rc.top + rc.height / 2);
+    var dd = dx * dx + dy * dy * 2.2;
+    if (dd < bestD){ bestD = dd; best = i; }
+  }
+  if (best < 0 || best === from) return;
+  var rb = pills[from].getBoundingClientRect(), rp = pills[best].getBoundingClientRect();
+  var otherRow = Math.abs((rb.top + rb.bottom) / 2 - (rp.top + rp.bottom) / 2) > rb.height * 0.5;
+  var crossed = otherRow || (best > from ? px > rp.left + rp.width / 2 : px < rp.left + rp.width / 2);
+  if (!crossed) return;
+  var moved = _qsDraft.splice(from, 1)[0];
+  _qsDraft.splice(best, 0, moved);
+  _qsSig = '';
+  paintQsBar();
+  try {
+    var row2 = document.getElementById('qswrow');
+    var list = row2 && row2.querySelectorAll ? row2.querySelectorAll('.qsw-pill') : [];
+    for (i = 0; i < list.length; i++){ if (list[i].getAttribute('data-qsname') === _qsDrag.name) list[i].classList.add('qsw-dragging'); }
+  } catch (e1) {}
+}
+function onQsUp(e){
+  if (!_qsDrag) return;
+  _qsDrag = null;
+  try {
+    var row = document.getElementById('qswrow');
+    var list = row && row.querySelectorAll ? row.querySelectorAll('.qsw-pill.qsw-dragging') : [];
+    for (var i = 0; i < list.length; i++) list[i].classList.remove('qsw-dragging');
+  } catch (e0) {}
 }
 function qsSwitch(name){
   name = String(name || '').trim();
@@ -6005,11 +6144,46 @@ function qsSwitch(name){
 function onQsClick(e){
   var t = e && e.target;
   if (!t || !t.closest) return;
-  var del = t.closest('[data-qsdel]');
-  if (del){
-    /* × 는 이름 전환으로 번지지 않게 — 이벤트도 여기서 끊어요 */
+  var ed = t.closest('[data-qsedit]');
+  if (ed){
     try { if (e.stopPropagation) e.stopPropagation(); } catch (e0) {}
     try { if (e.preventDefault) e.preventDefault(); } catch (e1) {}
+    qsEditStart();
+    return;
+  }
+  var un = t.closest('[data-qsundo]');
+  if (un){
+    try { if (e.stopPropagation) e.stopPropagation(); } catch (e0b) {}
+    try { if (e.preventDefault) e.preventDefault(); } catch (e1b) {}
+    qsEditUndo();
+    return;
+  }
+  var sv = t.closest('[data-qssave]');
+  if (sv){
+    try { if (e.stopPropagation) e.stopPropagation(); } catch (e0c) {}
+    try { if (e.preventDefault) e.preventDefault(); } catch (e1c) {}
+    qsEditSave();
+    return;
+  }
+  var dl = t.closest('[data-qsdel2]');
+  if (dl){
+    /* v271 — 편집 모드 × 는 초안에서 바로 빼요(확인 팝업 없음 · ↺ 되돌리기로 복구 · ✓ 저장 전까지 ch5_qs_v1 그대로) */
+    try { if (e.stopPropagation) e.stopPropagation(); } catch (e0d) {}
+    try { if (e.preventDefault) e.preventDefault(); } catch (e1d) {}
+    qsEditRemove(dl.getAttribute('data-qsdel2'));
+    return;
+  }
+  if (_qsEditing){
+    /* 편집 중에는 칩 이름을 눌러도 캐릭터를 바꾸지 않아요(드래그만) */
+    try { if (e.stopPropagation) e.stopPropagation(); } catch (e0e) {}
+    try { if (e.preventDefault) e.preventDefault(); } catch (e1e) {}
+    return;
+  }
+  var del = t.closest('[data-qsdel]');
+  if (del){
+    /* (구) 평시 × 삭제 확인 팝업 경로 — v271 부터 평시 × 는 없어요 */
+    try { if (e.stopPropagation) e.stopPropagation(); } catch (e00) {}
+    try { if (e.preventDefault) e.preventDefault(); } catch (e11) {}
     var dn = String(del.getAttribute('data-qsdel') || '').trim();
     if (dn) openQsDelModal(dn);
     return;
@@ -6722,7 +6896,16 @@ function bind(){
   });
   /* v244 — 캐릭터 빠른 전환 칩 줄(#qsw · 모든 탭 공통) · 삭제 확인 팝업(#c5qsm) 리스너 */
   var qswBar = document.getElementById('qsw');
-  if (qswBar && qswBar.addEventListener) qswBar.addEventListener('click', onQsClick);
+  if (qswBar && qswBar.addEventListener){
+    qswBar.addEventListener('click', onQsClick);
+    qswBar.addEventListener('pointerdown', onQsDown);
+  }
+  try {
+    document.addEventListener('pointermove', onQsMove, { passive: false });
+    document.addEventListener('pointerup', onQsUp);
+    document.addEventListener('pointercancel', onQsUp);
+    window.addEventListener('resize', function(){ try { qsSyncOverflow(); } catch (eOV) {} });
+  } catch (eQSB) {}
   var qsm = document.getElementById('c5qsm');
   var qsmX = document.getElementById('c5qsx');
   var qsmNo = document.getElementById('c5qsno');
@@ -7996,6 +8179,13 @@ if (window.CH5) {
   window.CH5.qsToggle = qsToggle;
   window.CH5.qsSwitch = qsSwitch;
   window.CH5.qsBarHtml = qsBarHtml;
+  window.CH5.qsEditStart = qsEditStart;
+  window.CH5.qsEditUndo = qsEditUndo;
+  window.CH5.qsEditRemove = qsEditRemove;
+  window.CH5.qsEditSave = qsEditSave;
+  window.CH5.qsSyncOverflow = qsSyncOverflow;
+  window.CH5.qsEditing = function(){ return !!_qsEditing; };
+  window.CH5.qsDraft = function(){ return _qsDraft ? _qsDraft.slice(0) : null; };
   window.CH5.paintQsBar = paintQsBar;
   window.CH5.onQsClick = onQsClick;
   window.CH5.openQsDelModal = openQsDelModal;
