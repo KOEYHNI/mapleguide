@@ -156,8 +156,8 @@ function periodRows(opt) {
 var LINE = "border-top:1px solid rgba(255,255,255,.05)";
 var DIM = "#98a0b3";
 var DIM2 = "#6b7385";
-var RED = "#ffc2c2";
-var RAIL = "1px solid rgba(239,68,68,.20)";
+var RED = "#fecdd3";
+var RAIL = "1px solid rgba(190,18,60,.20)";
 
 /* ── 유틸 ───────────────────────────────────────────────────────────── */
 function esc(s) {
@@ -259,7 +259,7 @@ var C5_JANUS_CSS =
   /* v138 — 상단 안전 여백(상태바·다이나믹 아일랜드) 아래에서만 뜨게 해요. 실제 위치는 place() 가
      env(safe-area-inset-*) 를 읽어 계산하고, CSS 값은 그 전에 깜빡이지 않도록 하는 안전망이다 */
   + "max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;"
-  + "background:#141414;border:1px solid rgba(239,68,68,.45);border-radius:14px;padding:9px 9px 8px;"
+  + "background:#141414;border:1px solid rgba(190,18,60,.45);border-radius:14px;padding:9px 9px 8px;"
   + "box-shadow:0 16px 42px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.04);color:#eef1f7;"
   + "-webkit-tap-highlight-color:transparent}"
   + ".c5j-pop[hidden]{display:none}"
@@ -275,21 +275,21 @@ var C5_JANUS_CSS =
   + ".c5j-lg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:7px;font-size:10px;"
   + "color:#a7afc0;line-height:1.4}"
   + ".c5j-lg b{color:#e6eaf3;font-weight:800}"
-  + ".c5j-lg a{color:#fca5a5;text-decoration:none;border-bottom:1px solid rgba(239,68,68,.35);margin-left:auto}"
+  + ".c5j-lg a{color:#fda4af;text-decoration:none;border-bottom:1px solid rgba(190,18,60,.35);margin-left:auto}"
   + ".c5j-li{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}"
   + ".c5j-li i{width:11px;height:11px;border-radius:3px;border:1px solid;flex:none;display:inline-block}"
   + ".c5j-li i.jn{background:rgba(167,139,250,.45);border-color:#a78bfa}"
   + ".c5j-li i.fn{background:rgba(56,189,248,.42);border-color:#38bdf8}"
-  + ".c5j-li i.hn{background:rgba(248,113,113,.42);border-color:#f87171}"
+  + ".c5j-li i.hn{background:rgba(190,18,60,.42);border-color:#fb7185}"
   + ".c5j-tip{margin-top:6px;padding:6px 8px;border-radius:8px;background:#101010;border:1px solid rgba(255,255,255,.07);"
   + "font-size:10px;color:#aeb6c8;line-height:1.5}"
   + ".c5j-tip b{color:#e6eaf3}"
   + ".c5j-tail{position:absolute;width:12px;height:12px;margin-left:-6px;left:50%;bottom:-6px;"
-  + "background:#141414;transform:rotate(45deg);border-right:1px solid rgba(239,68,68,.45);"
-  + "border-bottom:1px solid rgba(239,68,68,.45)}"
+  + "background:#141414;transform:rotate(45deg);border-right:1px solid rgba(190,18,60,.45);"
+  + "border-bottom:1px solid rgba(190,18,60,.45)}"
   + ".c5j-pop.c5j-below .c5j-tail{bottom:auto;top:-6px;transform:rotate(225deg);"
-  + "border-right:0;border-bottom:0;border-left:1px solid rgba(239,68,68,.45);"
-  + "border-top:1px solid rgba(239,68,68,.45)}"
+  + "border-right:0;border-bottom:0;border-left:1px solid rgba(190,18,60,.45);"
+  + "border-top:1px solid rgba(190,18,60,.45)}"
   /* v137 — 데스크톱에서도 폭 356px 로 고정돼 지도·범례가 짜게 보임(QA P1)
      · 기본(좁은 화면): 화면 폭 - 18px, max-width 660px
      · 620px 이상: 540~660px(clamp — 기본 규칙보다 좁아지지 않게 하한 540)
@@ -500,19 +500,19 @@ function icxBox(ctx, group, key, emoji, size, radius) {
     imgTag(iconData(ctx, group, key), Math.round(size * 0.84), emoji) + "</span>";
 }
 function subNote(html) {
-  return '<div class="ir-s" style="margin:-1px 0 8px;padding-left:8px;border-left:2px solid rgba(239,68,68,.28);'
+  return '<div class="ir-s" style="margin:-1px 0 8px;padding-left:8px;border-left:2px solid rgba(190,18,60,.28);'
     + 'color:#aeb6c8;line-height:1.5">' + html + "</div>";
 }
 /* 이벤트 도구 행 밑 한 줄 — subNote 와 같은 모양, 위 여백만 1px 다르게 */
 function eventNote(html) {
-  return '<div class="ir-s" style="margin:-2px 0 8px;padding-left:8px;border-left:2px solid rgba(239,68,68,.28);'
+  return '<div class="ir-s" style="margin:-2px 0 8px;padding-left:8px;border-left:2px solid rgba(190,18,60,.28);'
     + 'color:#aeb6c8;line-height:1.5">' + html + "</div>";
 }
 /* 긴 부가 설명 아코디언 (#81480 · IMG_4750) — 기본 접힘, 본문 위 여백 넉넉히 */
 function tipAcc(title, body) {
   return '<details class="tlstep tip">'
     + '<summary><div class="tl-hd" style="padding:0;min-width:0;width:100%">'
-    + '<span style="font-size:10px;font-weight:800;letter-spacing:-.01em;color:#ffd7d7;min-width:0">' + title + "</span>"
+    + '<span style="font-size:10px;font-weight:800;letter-spacing:-.01em;color:#fecdd3;min-width:0">' + title + "</span>"
     + '<span class="tl-arr" aria-hidden="true" style="margin-left:auto"></span>'
     + "</div></summary>"
     + '<div class="tlbody" style="padding:0 0 2px;border-top:1px solid rgba(255,255,255,.06)">'
@@ -521,7 +521,7 @@ function tipAcc(title, body) {
 function linkTag(href, label, sub) {
   return '<a href="' + href + '" target="_blank" rel="noopener" style="display:inline-flex;' +
     'align-items:center;gap:4px;padding:3px 7px;border-radius:6px;' +
-    'border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.10);color:' + RED +
+    'border:1px solid rgba(190,18,60,.35);background:rgba(190,18,60,.10);color:' + RED +
     ';font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap">' +
     esc(label) + " ↗" + (sub ? '<span style="color:' + DIM2 + ';font-weight:600">' + esc(sub) + "</span>" : "") + "</a>";
 }
@@ -1069,8 +1069,8 @@ function bandText(s) { return (s.hi >= 999) ? ("Lv." + s.lo + "+") : (s.lo === s
    ══════════════════════════════════════════════════════════════════ */
 function subHead(title, right) {
   return '<div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:12px 0 3px;'
-    + 'padding-top:10px;border-top:1px solid rgba(239,68,68,.18)">'
-    + '<span style="font-size:11px;font-weight:800;letter-spacing:-.01em;color:#ffd7d7">' + title + "</span>"
+    + 'padding-top:10px;border-top:1px solid rgba(190,18,60,.18)">'
+    + '<span style="font-size:11px;font-weight:800;letter-spacing:-.01em;color:#fecdd3">' + title + "</span>"
     + (right ? '<span style="font-size:9.5px;color:' + DIM2 + ';margin-left:auto;white-space:nowrap">' + right + "</span>" : "")
     + "</div>";
 }
@@ -1167,7 +1167,7 @@ var ROAD_CSS = [
   ".tl-rail{border-left:" + RAIL + ";margin-left:2px;padding-left:11px;min-width:0;padding-top:9px}",
   ".tlrow{padding:9px 0;border-top:1px solid rgba(255,255,255,.05);min-width:0}",
   ".tlrow:first-child{border-top:0;padding-top:2px}",
-  ".tlrow.hot{border-radius:10px;background:rgba(239,68,68,.09);padding:9px 10px;margin:3px 0;border-top:0}",
+  ".tlrow.hot{border-radius:10px;background:rgba(190,18,60,.09);padding:9px 10px;margin:3px 0;border-top:0}",
   ".tlr-t{font-size:13px;font-weight:600;color:#eef1f7;letter-spacing:-.01em;line-height:1.42;overflow-wrap:anywhere}",
   ".tlr-m{font-size:11px;color:#98a0b3;margin-top:4px;line-height:1.6;overflow-wrap:anywhere}",
   ".tlstep.done .tl-t{color:#8b93a6}",
@@ -1197,25 +1197,25 @@ var ROAD_CSS = [
   ".tlstep.tip[open]{background:#121212;border-color:rgba(255,255,255,.09)}",
   /* 36차 — 사냥 도구 타일 ⓘ 배지 강화 + 로드맵 기준 배너 */
   ".c5t-btn .c5t-info{top:3px!important;right:3px!important;width:16px!important;height:16px!important;font-size:12px!important;font-weight:700;line-height:1;display:inline-flex!important;align-items:center;justify-content:center;color:#cfd6e6!important;background:transparent!important;border:0!important;box-shadow:none!important;opacity:.92!important}",
-  ".c5t-btn.is-sel .c5t-info{background:transparent!important;color:#ef4444!important;opacity:1!important}",
+  ".c5t-btn.is-sel .c5t-info{background:transparent!important;color:#e11d48!important;opacity:1!important}",
   ".c5t-cap{display:block;margin:7px 2px 0;font-size:10.5px!important;color:var(--dim);line-height:1.4;-webkit-text-size-adjust:100%}",
   /* 37차 — D.Va 인라인 SVG 는 width/height 가 없으면 타일을 뚫고 커진다 */
   ".c5t-ico{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;overflow:hidden}",
   ".c5t-ico svg{width:24px!important;height:24px!important;max-width:24px;max-height:24px;display:block}",
   ".c5t-cap-i{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border:0;background:transparent;color:#98a0b3;font-size:8.5px;font-weight:800;vertical-align:-2px;margin-right:4px}",   /* v188 — 흰 원형 배경 제거(ⓘ 글자만) */
   ".c5road-basis{margin:2px 0 8px;padding:8px 10px;border-radius:10px;background:#131313;border:1px solid #2a2a2a;font-size:10.5px!important;color:#b7bfd1;line-height:1.45;-webkit-text-size-adjust:100%}",
-  ".c5road-basis b{color:#ffd7d7}",
+  ".c5road-basis b{color:#fecdd3}",
   ".c5road-brow{display:block;font-size:10.5px;color:#b7bfd1;line-height:1.45}",
   ".c5road-brow+.c5road-brow{margin-top:3px}",
   ".c5road-basis-sub{display:block;margin-top:3px;font-size:10.5px;color:#98a0b3}",
-  ".c5r-potbox{margin-top:8px;padding:8px 10px;border-radius:9px;background:#111111;border:1px solid rgba(239,68,68,.2)}",
+  ".c5r-potbox{margin-top:8px;padding:8px 10px;border-radius:9px;background:#111111;border:1px solid rgba(190,18,60,.2)}",
   ".c5r-potrow{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;border-top:1px solid rgba(255,255,255,.05)}",
-  ".c5r-potn{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;font-weight:800;color:#ffd7d7}",
+  ".c5r-potn{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;font-weight:800;color:#fecdd3}",
   ".c5r-potd{font-size:10px;color:#aeb6c8;line-height:1.5;margin-top:2px}",
   ".c5r-src{font-size:8.5px;padding:1px 5px;border-radius:999px;color:#c3cad8;border:1px solid #3b3b3b;background:#171717;font-weight:700}",
   ".c5r-farmbox{margin-top:8px;padding:8px 10px;border-radius:9px;background:#121212;border:1px solid #272727}",
   ".c5r-farmrow{display:grid;grid-template-columns:24px minmax(0,1fr);gap:7px;align-items:start;padding:5px 0;border-top:1px solid rgba(255,255,255,.05)}",
-  ".c5r-goalcut{margin-top:8px;padding:7px 9px;border-radius:9px;background:#131313;border:1px solid rgba(239,68,68,.28);font-size:10px;color:#cfd6e6;line-height:1.5}",
+  ".c5r-goalcut{margin-top:8px;padding:7px 9px;border-radius:9px;background:#131313;border:1px solid rgba(190,18,60,.28);font-size:10px;color:#cfd6e6;line-height:1.5}",
   /* v168 — 지금 레벨 ±1레벨 추천 사냥터 목록 (젠 높은 순) */
   ".c5r-rec-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}",
   ".c5r-rec-head .mono{font-size:9.5px;letter-spacing:.14em;color:#fda4af;font-weight:700}",
@@ -1227,7 +1227,7 @@ var ROAD_CSS = [
   ".c5r-recname{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.35;min-width:0}",
   ".c5r-recmeta{font-size:10px;color:#98a0b3;margin-top:3px;line-height:1.5}",
   ".c5r-recmeta b{color:#eef1f7}",
-  ".c5r-recwarn{font-size:9px;font-weight:800;padding:1px 5px;border-radius:6px;background:#2a1212;border:1px solid rgba(239,68,68,.45);color:#fecaca;white-space:nowrap}",
+  ".c5r-recwarn{font-size:9px;font-weight:800;padding:1px 5px;border-radius:6px;background:#2a1212;border:1px solid rgba(190,18,60,.45);color:#fecdd3;white-space:nowrap}",
   ".c5r-recnone{font-size:9px;font-weight:700;padding:1px 5px;border-radius:6px;background:#171717;border:1px dashed #3a3a3a;color:#8b93a5;white-space:nowrap}",
   ".c5r-rec-none{font-size:11px;color:#98a0b3;line-height:1.5}"
 ].join("");
@@ -1241,15 +1241,15 @@ var HO_CSS = [
 ".c5ho-as{font-size:10px;color:#8b93a6}",
 ".c5ho-bd{padding:8px 0 0;min-width:0}",
 ".c5ho{display:flex;flex-direction:column;gap:0;min-width:0}",
-/* v260 — 다크 라운드 카드(#161616·#292929·14px·padding 10px 12px) 안 가운데에 [✨ 사냥 최적화 하기] · .c5p-btn-reco 와 동일 규격(padding 10px 22px · 13px · 800 · radius 7px · #ef4444) */
+/* v260 — 다크 라운드 카드(#161616·#292929·14px·padding 10px 12px) 안 가운데에 [✨ 사냥 최적화 하기] · .c5p-btn-reco 와 동일 규격(padding 10px 22px · 13px · 800 · radius 7px · #e11d48) */
 ".c5ho-card{background:#161616;border:1px solid #292929;border-radius:14px;padding:10px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.02);min-width:0}",   /* v270 — 보스 .c5bo-card 와 같은 padding(10px 12px) 로 맞춤(하단 0 → 10) */
 ".c5ho-top{display:flex;align-items:center;justify-content:center;padding:8px 0 0;margin:2px 0 4px}",
-".c5ho-go{background:linear-gradient(180deg,#3a1418,#221013);border:1px solid #ef4444;color:#ffe1e1;font-family:inherit;font-weight:800;border-radius:7px;font-size:13px;line-height:1.45;padding:10px 22px;height:auto;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}",
+".c5ho-go{background:linear-gradient(180deg,#3a1418,#221013);border:1px solid #e11d48;color:#ffe4e6;font-family:inherit;font-weight:800;border-radius:7px;font-size:13px;line-height:1.45;padding:10px 22px;height:auto;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}",
 ".c5ho-go:active{transform:translateY(1px)}",
 /* v261 — 펼치면 상단 큰 버튼(.c5ho-top) hidden · 아코디언 하단 가운데에 검빨 다크 [최적화 하기] 33px 슬림 버튼 1개 */
 ".c5ho-top[hidden]{display:none}",
 ".c5ho-runbar{display:flex;justify-content:center;margin:2px 0 0}",
-".c5ho-run{background:linear-gradient(180deg,#3a1418,#221013);border:1px solid #ef4444;color:#ffe1e1;font-family:inherit;font-weight:800;border-radius:8px;font-size:12.5px;line-height:1;padding:0 22px;height:33px;min-height:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}",
+".c5ho-run{background:linear-gradient(180deg,#3a1418,#221013);border:1px solid #e11d48;color:#ffe4e6;font-family:inherit;font-weight:800;border-radius:8px;font-size:12.5px;line-height:1;padding:0 22px;height:33px;min-height:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}",
 "#app .c5ho-run{height:33px!important;min-height:0!important}",
 ".c5ho-run:active{transform:translateY(1px)}",
 /* v268 — 닫힘 상태에서는 morebar 자체 hidden · 펼친 상태에서만 우측 작은 [접기] */
@@ -1258,23 +1258,23 @@ var HO_CSS = [
 ".c5ho-more{background:transparent;border:1px solid #2e2e34;border-radius:999px;color:#9aa3b8;font-family:inherit;font-size:11px;font-weight:700;line-height:1;padding:0 11px;height:28px;min-height:0;cursor:pointer;white-space:nowrap}",
 "#app .c5ho-more{height:28px!important;min-height:0!important}",
 ".c5ho-more:active{background:#1b1b1f}",
-".c5ho-more[aria-expanded=\"true\"]{border-color:rgba(239,68,68,.5);color:#fecaca;background:rgba(239,68,68,.08)}",
+".c5ho-more[aria-expanded=\"true\"]{border-color:rgba(190,18,60,.5);color:#fecdd3;background:rgba(190,18,60,.08)}",
 ".c5ho-detail{display:flex;flex-direction:column;gap:6px;min-width:0;margin-top:8px;padding:8px 0 0;border-top:1px solid #242428}",   /* v270 — 보스 .c5bo-detail 과 동일(하단 여백은 카드 padding 10) */
 ".c5ho-detail[hidden]{display:none}",
 /* v259 인라인 체크박스 1줄 (테두리 박스 없음) */
 ".c5ho-cks{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:22px}",
 ".c5ho-ck{display:inline-flex;align-items:center;gap:5px;height:22px;min-height:22px;font-size:11.5px;font-weight:700;color:#c7cede;line-height:1;white-space:nowrap;cursor:pointer;margin:0}",
 ".c5ho-ck input{-webkit-appearance:none;appearance:none;width:14px;height:14px;min-width:0;min-height:0;margin:0;padding:0;border-radius:3px;border:1px solid #4b4b55;background:#141416;position:relative;flex:none;cursor:pointer}",
-".c5ho-ck input:checked{background:#ef4444;border-color:#ef4444}",
+".c5ho-ck input:checked{background:linear-gradient(180deg,#c81a3f 0%,#9f1239 58%,#6f0c25 100%);border-color:rgba(190,18,60,.65)}",
 ".c5ho-ck input:checked::after{content:\"\";position:absolute;left:4px;top:1px;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}",
 ".c5ho-cond{font-size:10px;color:#9aa3b8;line-height:1.45;word-break:keep-all}",
-".c5ho-cond b{color:#fecaca;font-weight:700}",
+".c5ho-cond b{color:#fecdd3;font-weight:700}",
 /* v259 입력 — 390px 3열 × 4행 초슬림 (26~28px) */
 ".c5ho-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}",
 ".c5ho-f{display:flex;flex-direction:column;gap:2px;min-width:0}",
 ".c5ho-f span{font-size:10px;color:#9aa3b8;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}",
 ".c5ho-in,.c5ho-cell{width:100%;min-width:0;box-sizing:border-box;background:#141416;border:1px solid #2e2e34;color:#f3f5fa;border-radius:7px;padding:0 7px;height:27px;font-family:inherit;font-size:11.5px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}",
-".c5ho-in:focus,.c5ho-cell:focus{outline:none;border-color:#ef4444;box-shadow:0 0 0 1px rgba(239,68,68,.2)}",
+".c5ho-in:focus,.c5ho-cell:focus{outline:none;border-color:#e11d48;box-shadow:0 0 0 1px rgba(190,18,60,.2)}",
 /* v263 — 사냥 최적화도 섹션 카드 + 2열 그리드 + 유지/변경 위계(보스와 동일 규칙) */
 ".c5ho-secs{display:flex;flex-direction:column;gap:12px;min-width:0}",
 ".c5ho-legend{font-size:9.5px;color:#8b93a6;font-weight:700;line-height:1.2}",
@@ -1282,7 +1282,7 @@ var HO_CSS = [
 ".c5ho-tblwrap[hidden]{display:none}",
 ".c5ho-cap{display:flex;gap:6px;align-items:center}",
 ".c5ho-bdg{flex:none;min-width:0;font-size:10px;font-weight:800;border-radius:5px;padding:2px 6px;white-space:nowrap}",
-".c5ho-bdg.old{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#fda4af}",
+".c5ho-bdg.old{background:rgba(190,18,60,.12);border:1px solid rgba(190,18,60,.4);color:#fda4af}",
 ".c5ho-bdg.new{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.4);color:#86efac}",
 ".c5ho-chint{margin-left:auto;font-size:9.5px;font-weight:700;color:#8b93a6;white-space:nowrap}",
 ".c5ho-unit{flex:none;font-size:9.5px;color:#8b93a6;font-weight:700}",
@@ -1290,30 +1290,30 @@ var HO_CSS = [
 /* v267 — 옛 v263 flex 행 규칙 삭제(.c5ho-tr.same .c5ho-arw{display:none} 이 화살표를 지워 최적 pill 이 20px 칸에 들어가던 버그) */
 ".c5ho-th{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:700;color:#c7cede;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
 ".c5ho-out{flex:0 0 28px;width:28px;height:22px;display:flex;align-items:center;justify-content:center;padding:0 2px;border-radius:6px;background:transparent;border:1px solid transparent;font-size:11px;font-weight:800;color:#eef1f7;font-variant-numeric:tabular-nums;overflow:hidden}",
-".c5ho-dlt{display:none;flex:none;align-items:center;justify-content:center;font-size:8.5px;font-weight:800;line-height:1;border-radius:999px;padding:2px 4px;background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.4);color:#fecaca;font-variant-numeric:tabular-nums;white-space:nowrap}",
+".c5ho-dlt{display:none;flex:none;align-items:center;justify-content:center;font-size:8.5px;font-weight:800;line-height:1;border-radius:999px;padding:2px 4px;background:rgba(190,18,60,.2);border:1px solid rgba(190,18,60,.4);color:#fecdd3;font-variant-numeric:tabular-nums;white-space:nowrap}",
 ".c5ho-msg{font-size:11px;color:#fda4af;font-weight:700}",
 ".c5ho-msg:empty{display:none}",
 ".c5ho-res{display:flex;flex-direction:column;gap:4px;border:1px solid #4a2428;border-radius:8px;padding:6px 64px 6px 9px;background:#151518}",
 ".c5ho-rc{display:flex;align-items:baseline;justify-content:space-between;gap:8px}",
 ".c5ho-rc span{font-size:10.5px;color:#9aa3b8;font-weight:700}",
-".c5ho-rc b{font-size:16px;font-weight:800;color:#fecaca;font-variant-numeric:tabular-nums}",
+".c5ho-rc b{font-size:16px;font-weight:800;color:#fecdd3;font-variant-numeric:tabular-nums}",
 ".c5ho-help{border:1px solid #26262b;border-radius:8px;background:#111113}",
 ".c5ho-help>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:7px 9px;font-size:10.5px;font-weight:700;color:#9aa3b8}",
 ".c5ho-help>summary::-webkit-details-marker{display:none}",
 ".c5ho-hb{padding:0 10px 8px;font-size:10.5px;line-height:1.5;color:#8b93a6}",
-".c5ho-na{font-size:11px;color:#fda4af;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:8px;padding:8px 10px;line-height:1.45}",
+".c5ho-na{font-size:11px;color:#fda4af;background:rgba(190,18,60,.08);border:1px solid rgba(190,18,60,.25);border-radius:8px;padding:8px 10px;line-height:1.45}",
     ".c5ho-na+ .c5ho-morebar{margin-top:12px}",
 ".c5ho-as{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}",
 /* v261 — 프리셋 캡션 · 링크 최적화 5열 아이콘 그리드(maplescouter 링크 최적화 스타일 · 사냥·보스 공용 c5lk-*) */
 ".c5ho-pre{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10px;color:#8b93a6;line-height:1.2}",
-".c5ho-pre b{color:#fecaca;font-weight:800}",
-".c5ho-pno{flex:none;font-size:9.5px;font-weight:800;color:#fecaca;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);border-radius:999px;padding:1px 6px;line-height:1.3;white-space:nowrap}",
+".c5ho-pre b{color:#fecdd3;font-weight:800}",
+".c5ho-pno{flex:none;font-size:9.5px;font-weight:800;color:#fecdd3;background:rgba(190,18,60,.12);border:1px solid rgba(190,18,60,.35);border-radius:999px;padding:1px 6px;line-height:1.3;white-space:nowrap}",
 ".c5lk{display:flex;flex-direction:column;gap:7px;min-width:0;margin-top:0;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 12px}",
 ".c5lk-hd{display:flex;align-items:center;gap:6px;min-width:0}",
 ".c5lk-bdg{flex:none;font-size:10px;font-weight:800;border-radius:999px;padding:2px 8px;line-height:1.25;white-space:nowrap}",
-".c5lk-bdg.old{background:rgba(239,68,68,.18);border:1px solid rgba(239,68,68,.5);color:#fecaca}",
+".c5lk-bdg.old{background:rgba(190,18,60,.18);border:1px solid rgba(190,18,60,.5);color:#fecdd3}",
 ".c5lk-bdg.new{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.45);color:#bbf7d0}",
-".c5lk-pno{flex:none;font-size:9.5px;font-weight:800;color:#fecaca;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);border-radius:999px;padding:1px 6px;line-height:1.3;white-space:nowrap}",
+".c5lk-pno{flex:none;font-size:9.5px;font-weight:800;color:#fecdd3;background:rgba(190,18,60,.12);border:1px solid rgba(190,18,60,.35);border-radius:999px;padding:1px 6px;line-height:1.3;white-space:nowrap}",
 ".c5lk-cnt{margin-left:auto;font-size:9.5px;font-weight:700;color:#8b93a6;white-space:nowrap}",
 ".c5lk-cnt.same{color:#bbf7d0}",
 ".c5lk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 2px;min-width:0}",
@@ -1322,7 +1322,7 @@ var HO_CSS = [
 ".c5lk-ic{position:relative;flex:none;width:30px;height:30px;border-radius:6px;overflow:hidden;border:1.5px solid #2e2e34;background:#141416;display:flex;align-items:center;justify-content:center}",
 ".c5lk-ic img{width:100%;height:100%;object-fit:cover;display:block}",
 ".c5lk-ic i{position:absolute;right:0;bottom:0;font-style:normal;font-size:9px;font-weight:800;line-height:1;color:#fff;background:rgba(0,0,0,.74);padding:1px 2px;border-top-left-radius:3px}",
-".c5lk-i.chg .c5lk-ic{border-color:#ef4444;box-shadow:0 0 0 1px rgba(239,68,68,.55);background:rgba(239,68,68,.12)}",
+".c5lk-i.chg .c5lk-ic{border-color:#e11d48;box-shadow:0 0 0 1px rgba(190,18,60,.55);background:rgba(190,18,60,.12)}",
 ".c5lk-ph{font-size:10px;font-weight:800;color:#9aa3b8}",
 ".c5lk-empty{font-size:10.5px;color:#9aa3b8;line-height:1.4;padding:1px 0}",
 ".c5lk-slim{display:flex;align-items:center;gap:6px;min-width:0;padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06)}",
@@ -1330,22 +1330,22 @@ var HO_CSS = [
 ".c5lk-chips{display:flex;flex-wrap:wrap;gap:3px}",
 ".c5lk-chip{font-size:9.5px;font-weight:700;border-radius:999px;padding:2px 6px;line-height:1.25;border:1px solid #2e2e34;color:#c7cede;background:#141416;white-space:nowrap}",
 ".c5lk-chip b{font-weight:800}",
-".c5lk-chip.on{border-color:#ef4444;color:#ffe1e1;background:rgba(239,68,68,.16)}",
-".c5lk-chip.off{border-color:rgba(239,68,68,.4);color:#fecaca;background:rgba(239,68,68,.06)}",
+".c5lk-chip.on{border-color:#e11d48;color:#ffe4e6;background:rgba(190,18,60,.16)}",
+".c5lk-chip.off{border-color:rgba(190,18,60,.4);color:#fecdd3;background:rgba(190,18,60,.06)}",
 ".c5lk-chip.none{color:#8b93a6;border-style:dashed}",
 ".c5lk-note{font-size:9.5px;color:#8b93a6;line-height:1.4}",
 "@media(min-width:720px){.c5ho-f span{font-size:12px}.c5ho-in,.c5ho-cell,.c5ho-out{font-size:12.5px}.c5ho-th{font-size:12px}.c5ho-ck{font-size:12.5px}}",
 /* v266 — IMG_5146·5147: [기존 | → | 최적] 3열 pill 비포·애프터 (보스 탭과 같은 규격)
-   · 34px 균일 pill · 왼쪽 기존 기본 다크 · 오른쪽 최적은 바뀐 행만 검빨 글씨(#fca5a5) + 테두리 rgba(239,68,68,.55) + 증감 배지
+   · 34px 균일 pill · 왼쪽 기존 기본 다크 · 오른쪽 최적은 바뀐 행만 검빨 글씨(#fda4af) + 테두리 rgba(190,18,60,.55) + 증감 배지
    · 가운데 → 는 바뀐 행만 빨간 화살표 · 안 바뀐 행은 기본 다크/무채색 */
 /* v267 — [기존 pill] [20px 여백] [최적 pill] 3열 · 섹션(테이블) 세로 정중앙에 화살표 1개만(무테 둥근 우향 쉐브론 · 바뀐 행 있으면 연빨강) */
 ".c5ho-tbl{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}",
 ".c5ho-tbl-ar{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;display:block;color:#8b93a6;pointer-events:none}",
 ".c5ho-tbl-ar svg{display:block;width:16px;height:16px}",
-".c5ho-tbl-ar.chg{color:#fca5a5}",
+".c5ho-tbl-ar.chg{color:#fda4af}",
 ".c5ho-bahd{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:6px;align-items:center;margin:0 0 1px;font-size:9.5px;font-weight:800;color:#8b93a6;line-height:1.2}",
 ".c5ho-bahd .old{justify-self:start;padding-left:3px}",
-".c5ho-bahd .new{justify-self:start;padding-left:3px;color:#fca5a5}",
+".c5ho-bahd .new{justify-self:start;padding-left:3px;color:#fda4af}",
 ".c5ho-tr{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);grid-template-areas:none;align-items:center;gap:6px;min-width:0;height:34px;box-sizing:border-box;padding:0;border:0;background:transparent;border-radius:0}",
 /* v267 — 기존 pill 은 1열 · 최적 pill 은 3열 고정(어떤 경우에도 20px 가운데 칸에 들어가지 않는다) */
 ".c5ho-tr>.c5ho-pill.old{grid-column:1;grid-row:1}",
@@ -1353,14 +1353,14 @@ var HO_CSS = [
 ".c5ho-pill{display:flex;align-items:center;gap:6px;min-width:0;height:34px;box-sizing:border-box;padding:0 11px;border-radius:8px;background:#161618;border:1px solid rgba(255,255,255,.075)}",
 ".c5ho-pill .c5ho-th{grid-area:auto;flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:#c7cede;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}",
 ".c5ho-pill.old .c5ho-cell{grid-area:auto;flex:0 0 40px;width:40px;height:26px;box-sizing:border-box;padding:0 1px;border:1px solid transparent;border-radius:5px;background:transparent;color:#e2e8f0;font-weight:700;font-size:12.5px;text-align:right}",
-".c5ho-pill.old .c5ho-cell:focus{outline:none;border-color:#ef4444;background:#101012;box-shadow:none}",
+".c5ho-pill.old .c5ho-cell:focus{outline:none;border-color:#e11d48;background:#101012;box-shadow:none}",
 ".c5ho-pill.new .c5ho-out{grid-area:auto;flex:0 0 auto;width:auto;min-width:16px;height:auto;padding:0;border:0;border-radius:0;background:transparent;display:inline-block;text-align:right;font-size:12.5px;font-weight:600;color:#e2e8f0;font-variant-numeric:tabular-nums;overflow:visible}",
-".c5ho-pill.new .c5ho-out.chg{background:transparent;border:0;color:#fca5a5;font-weight:800}",
+".c5ho-pill.new .c5ho-out.chg{background:transparent;border:0;color:#fda4af;font-weight:800}",
 ".c5ho-pill.new .c5ho-out.dim{color:#e2e8f0;font-weight:600}",
-".c5ho-pill.new .c5ho-dlt{display:none;flex:none;align-items:center;justify-content:center;font-size:8.5px;font-weight:800;line-height:1;border-radius:999px;padding:2px 4px;background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.4);color:#fecaca;font-variant-numeric:tabular-nums;white-space:nowrap}",
+".c5ho-pill.new .c5ho-dlt{display:none;flex:none;align-items:center;justify-content:center;font-size:8.5px;font-weight:800;line-height:1;border-radius:999px;padding:2px 4px;background:rgba(190,18,60,.2);border:1px solid rgba(190,18,60,.4);color:#fecdd3;font-variant-numeric:tabular-nums;white-space:nowrap}",
 ".c5ho-tr .c5ho-pill .c5ho-th{grid-area:auto;color:#c7cede}",
-".c5ho-tr.chg-row .c5ho-pill.new{background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.55)}",
-".c5ho-tr.chg-row .c5ho-pill.new .c5ho-th{color:#fca5a5}",
+".c5ho-tr.chg-row .c5ho-pill.new{background:rgba(190,18,60,.10);border-color:rgba(190,18,60,.55)}",
+".c5ho-tr.chg-row .c5ho-pill.new .c5ho-th{color:#fda4af}",
 ".c5ho-tr.chg-row .c5ho-dlt{display:inline-flex}",
 ".c5ho-tr.same .c5ho-cell{flex-basis:40px;width:40px;border-color:transparent;background:transparent;color:#e2e8f0;font-weight:700;padding:0 1px}",
 ".c5ho-uem{font-size:10px;font-weight:700;color:#8b93a6;line-height:1.35;padding:5px 9px;border-radius:7px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06)}",
@@ -1397,9 +1397,9 @@ var TL_CHIPS = [
 function todayCloseBanner() {
   var now = new Date();
   if (now >= new Date(2026, 11, 17)) return "";          /* 12/17 0시 이후에는 사라진다 */
-  return '<div style="margin:10px 0 0;padding:9px 11px;border-radius:11px;border:1px solid rgba(239,68,68,.55);'
-    + 'background:rgba(239,68,68,.10);line-height:1.55">'
-    + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:#ffc2c2">'
+  return '<div style="margin:10px 0 0;padding:9px 11px;border-radius:11px;border:1px solid rgba(190,18,60,.55);'
+    + 'background:rgba(190,18,60,.10);line-height:1.55">'
+    + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:#fecdd3">'
     + '⏰ 오늘(12/16) <b>23:59 마감</b>'
     + '<span style="font-size:9px;font-weight:800;color:#052b1a;background:linear-gradient(180deg,#4ade80,#16a34a);border-radius:99px;padding:2px 6px;white-space:nowrap">오늘</span></div>'
     + '<div style="font-size:10.5px;color:#d8dce7;margin-top:4px">'
@@ -1419,10 +1419,10 @@ function hildeSorryBanner() {
   if (now < s || now > e) return "";
   var dLeft = Math.max(0, Math.ceil((e.getTime() - now.getTime()) / 86400000));
   return '<div class="snote" style="margin-top:8px;line-height:1.62">🎁 <b>힐데 오류 사과 보상</b>'
-    + ' <span style="color:#ffc2c2;font-weight:800">D-' + dLeft + '</span> — 빠른 이동 또는 주요 마을 <b>「메이플 운영자」 NPC</b>와 대화해 「용사님들께 드리는 사과의 마음」을 받아요<br>'
+    + ' <span style="color:#fecdd3;font-weight:800">D-' + dLeft + '</span> — 빠른 이동 또는 주요 마을 <b>「메이플 운영자」 NPC</b>와 대화해 「용사님들께 드리는 사과의 마음」을 받아요<br>'
     + '· <b>솔 에르다 5</b> · <b>솔 에르다 조각 교환권 150</b> · <b>상급 EXP 교환권 2,000</b> · 메이플ID당 1회 · 1/8 23:59까지 수령 · <b>1/9 02:00</b>까지 사용<br>'
     + '· 수령은 아무 캐릭터나 가능하고, 사용은 <b>260레벨 이상 &amp; 6차 전직 완료</b> 캐릭터만 (상급 EXP 교환권 260+) · 솔 에르다 보유 한도 <b>260+ 20 · 275+ 25 · 290+ 30</b>'
-    + ' · <a href="https://maplestory.nexon.com/News/Notice/All/150712" target="_blank" rel="noopener" style="color:#ffc2c2">공지 원문 ↗</a></div>';
+    + ' · <a href="https://maplestory.nexon.com/News/Notice/All/150712" target="_blank" rel="noopener" style="color:#fecdd3">공지 원문 ↗</a></div>';
 }
 
 /* ── v246 — 공지 150734 (12/31(목) 04:39): 챌린저스 월드 접속 장애 및 서버 점검 보상
@@ -1437,10 +1437,10 @@ function ch1CompBanner(ctx) {
   if (!/^챌린저스(1)?(월드)?$/.test(w)) return "";   /* 챌린저스 2·3·4 · 일반 월드 · 월드 모름은 제외 */
   var dLeft = Math.max(0, Math.ceil((e.getTime() - now.getTime()) / 86400000));
   return '<div class="snote" style="margin-top:8px;line-height:1.62">🎁 <b>챌린저스 월드 접속 장애·점검 보상</b>'
-    + ' <span style="color:#ffc2c2;font-weight:800">D-' + dLeft + '</span> — 빠른 이동 또는 주요 마을 <b>「메이플 운영자」 NPC</b>와 대화해 「챌린저스 월드 서버 점검 보상」을 받아요<br>'
+    + ' <span style="color:#fecdd3;font-weight:800">D-' + dLeft + '</span> — 빠른 이동 또는 주요 마을 <b>「메이플 운영자」 NPC</b>와 대화해 「챌린저스 월드 서버 점검 보상」을 받아요<br>'
     + '· <b>경험치 4배 쿠폰(30분) 4</b>(받은 날부터 7일) · <b>VIP 부스터 10</b> · <b>상급 EXP 교환권 2,000</b> · 메이플ID당 1회 · <b>1/6 23:59</b>까지 수령<br>'
     + '· <b>챌린저스 월드 전용</b>(챌린저스 2·3·4 월드 제외) · 상급 EXP 교환권은 <b>260레벨 이상</b> 캐릭터만 사용'
-    + ' · <a href="https://maplestory.nexon.com/News/Notice/All/150734" target="_blank" rel="noopener" style="color:#ffc2c2">공지 원문 ↗</a></div>';
+    + ' · <a href="https://maplestory.nexon.com/News/Notice/All/150734" target="_blank" rel="noopener" style="color:#fecdd3">공지 원문 ↗</a></div>';
 }
 
 /* ── 티어 약칭 풀어 쓰기 — 그마·에메·사파·플래·슈챌만 보고는 무엇인지 모른다 ─────
@@ -1467,7 +1467,7 @@ function winterNote() {
   var now = new Date();
   var sEnd = new Date(2026, 11, 16, 23, 59, 0);
   var eEnd = new Date(2026, 11, 17, 2, 0, 0);
-  var head = '<div style="font-weight:800;color:#ffd7d7;margin-bottom:3px">🎁 윈터 카운트다운 — 본섭 전용</div>';
+  var head = '<div style="font-weight:800;color:#fecdd3;margin-bottom:3px">🎁 윈터 카운트다운 — 본섭 전용</div>';
   var box = '<div style="padding:7px 9px;border-radius:8px;background:#101010;border:1px solid rgba(255,255,255,.05);line-height:1.7">';
   if (now > eEnd) return "";   /* v252 — 지난 날짜(12/16·12/17) 윈터 카운트다운 안내는 기한이 지나면 화면에서 지워요 */
   if (now > sEnd) {
@@ -1490,7 +1490,7 @@ function expWeeklyNote(f) {
   try { n = Number(f && f.expIn) || 0; } catch (e) { n = 0; }
   try { hasExp = !f || f.hasExp !== false; } catch (e) { hasExp = true; }
   return '<div style="padding:7px 9px;border-radius:8px;background:#101010;border:1px solid rgba(255,255,255,.05);line-height:1.7">'
-    + '<div style="font-weight:800;color:#ffd7d7;margin-bottom:3px">🧪 상급 EXP ' + n3(n) + '점 — 한꺼번에 쓸 수 없음</div>'
+    + '<div style="font-weight:800;color:#fecdd3;margin-bottom:3px">🧪 상급 EXP ' + n3(n) + '점 — 한꺼번에 쓸 수 없음</div>'
     + '· 무료 기준 총 <b>95,800</b> (무료 패스 2,200 · 서플라이 93,600)<br>'
     + '· EXP 패스 구매 시 총 <b>101,800</b> (+6,000, 패스분 8,200 = 무료 2,200 + EXP 6,000 · 서플라이 93,600)<br>'
     + '· 서플라이는 주 최대 7,200점 적립 → 1만점당 6개 = <b>주 약 4개</b><br>'
@@ -1540,8 +1540,8 @@ var EXP_BANDS = [
 var BAND_TONE = {
   hold: { line: "#2f2f2f", bg: "#111111", chip: "#6b7385" },
   semi: { line: "#2f2f2f", bg: "#121212", chip: "#98a0b3" },
-  main: { line: "rgba(239,68,68,.38)", bg: "rgba(239,68,68,.06)", chip: "#ffc2c2" },
-  push: { line: "rgba(239,68,68,.55)", bg: "rgba(239,68,68,.11)", chip: "#ffd0d0" }
+  main: { line: "rgba(190,18,60,.38)", bg: "rgba(190,18,60,.06)", chip: "#fecdd3" },
+  push: { line: "rgba(190,18,60,.55)", bg: "rgba(190,18,60,.11)", chip: "#fecdd3" }
 };
 
 function bandCard(ctx, key) {
@@ -1550,7 +1550,7 @@ function bandCard(ctx, key) {
   if (!b) return "";
   var isCur = isNow(ctx, b.lo, b.hi);
   var T = BAND_TONE[b.tone] || BAND_TONE.semi;
-  return '<div style="margin-top:9px;padding:10px 11px;border-radius:11px;border:1px solid ' + (isCur ? "rgba(239,68,68,.6)" : T.line)
+  return '<div style="margin-top:9px;padding:10px 11px;border-radius:11px;border:1px solid ' + (isCur ? "rgba(190,18,60,.6)" : T.line)
     + ';background:' + T.bg + '">'
     + '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">'
     + '<span class="mono" style="font-size:11px;font-weight:800;color:' + T.chip + ';letter-spacing:.01em">' + esc(b.label) + "</span>"
@@ -1974,31 +1974,31 @@ function libInfo() {
 function passInfoHtml() {
   return '<details class="tlstep tip" style="margin-top:6px">'
     + '<summary><div class="tl-hd" style="padding:0;min-width:0;width:100%">'
-    + '<span style="font-size:10px;font-weight:800;letter-spacing:-.01em;color:#ffd7d7;min-width:0">💳 패스 가격 · 판매/효과 종료 · 핵심 버프 · 전제조건</span>'
+    + '<span style="font-size:10px;font-weight:800;letter-spacing:-.01em;color:#fecdd3;min-width:0">💳 패스 가격 · 판매/효과 종료 · 핵심 버프 · 전제조건</span>'
     + '<span class="tl-arr" aria-hidden="true" style="margin-left:auto"></span></div></summary>'
     + '<div class="tlbody" style="padding:0 0 6px;border-top:1px solid rgba(255,255,255,.06)"><div style="display:flex;flex-direction:column;gap:6px;padding-top:12px;font-size:10.5px;color:#b7bfd1;line-height:1.6">'
     + '<div style="padding:7px 9px;border-radius:8px;background:#101010;border:1px solid rgba(255,255,255,.05)">'
-    + '<div style="font-weight:800;color:#ffd7d7;margin-bottom:2px">제네시스 패스 · 30,000캐시</div>'
+    + '<div style="font-weight:800;color:#fecdd3;margin-bottom:2px">제네시스 패스 · 30,000캐시</div>'
     + '<div>• 판매 <b>3/16 23:59</b> · 효과 <b>3/17 23:59</b> · 255+</div>'
     + '<div>• 혜택: 흔적 <b>3배</b> · 파티 격파(최대 6인 · 2인이상 최종뎀 -50%)</div>'
     + '</div>'
     + '<div style="padding:7px 9px;border-radius:8px;background:#101010;border:1px solid rgba(255,255,255,.05)">'
-    + '<div style="font-weight:800;color:#ffd7d7;margin-bottom:2px">챌린저스 패스 · 무료 / EXP 19,800 / 프리미엄 19,800</div>'
+    + '<div style="font-weight:800;color:#fecdd3;margin-bottom:2px">챌린저스 패스 · 무료 / EXP 19,800 / 프리미엄 19,800</div>'
     + '<div>• 판매 <b>3/17 23:50</b> · 260+ · 0~30Lv(주 500점)</div>'
     + '<div>• <b>EXP 패스 사용 후에만</b> 프리미엄 구매 · 버프 일몹뎀 +200% · 추경 +20%</div>'
     + '</div>'
     + '<div style="padding:7px 9px;border-radius:8px;background:#101010;border:1px solid rgba(255,255,255,.05)">'
-    + '<div style="font-weight:800;color:#ffd7d7;margin-bottom:2px">주간 성장 패스 · 10,000 메플포인트</div>'
+    + '<div style="font-weight:800;color:#fecdd3;margin-bottom:2px">주간 성장 패스 · 10,000 메플포인트</div>'
     + '<div>• 놓친 <b>주간 성장 미션 1회</b>를 대신 완료(코인 1,500개) · 지난주 미완료 횟수만큼</div>'
     + '<div>• 시즌 중 <b>최대 12회</b> · 매주 목 0시 기준 지난주까지 미완료분만</div>'
     + '</div>'
     + '<div style="padding:7px 9px;border-radius:8px;background:#101010;border:1px solid rgba(255,255,255,.05)">'
-    + '<div style="font-weight:800;color:#ffd7d7;margin-bottom:2px">아티팩트 패스 · 1,000 메플포인트</div>'
+    + '<div style="font-weight:800;color:#fecdd3;margin-bottom:2px">아티팩트 패스 · 1,000 메플포인트</div>'
     + '<div>• 놓친 <b>도전자의 공훈 2개</b>를 대신 획득(1개당 1,000P = 공훈 2)</div>'
     + '<div>• 유니온 아티팩트와 <b>다른 것</b> — 챌린저스 전용 아티팩트 강화 재화예요</div>'
     + '</div>'
     + '<div style="padding:7px 9px;border-radius:8px;background:#101010;border:1px solid rgba(255,255,255,.05)">'
-    + '<div style="font-weight:800;color:#ffd7d7;margin-bottom:2px">챌린저스 서플라이</div>'
+    + '<div style="font-weight:800;color:#fecdd3;margin-bottom:2px">챌린저스 서플라이</div>'
     + '<div>• 적립 <b>3/17 23:59</b> · 수령 <b>3/24 23:59</b> · 3/18부터는 일반 월드에서만</div>'
     + '</div>'
     + '</div></div></details>';
@@ -2045,7 +2045,7 @@ function rewBox(ctx, lv, opt) {
   for (i = 0; i < r.items.length; i++) items += lvChip(r.items[i]);
   var tag = r.lv === "생성" ? "캐릭터 생성 보상" : ("Lv." + esc(r.lv) + " 달성 보상");
   return '<div style="padding:8px 9px;border-radius:9px;background:#121212;border:1px solid '
-    + (now ? "rgba(34,197,94,.38)" : "rgba(239,68,68,.22)") + ";" + (past ? "opacity:.55;" : "") + '">'
+    + (now ? "rgba(34,197,94,.38)" : "rgba(190,18,60,.22)") + ";" + (past ? "opacity:.55;" : "") + '">'
     + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
     + '<span style="font-size:11px">🎁</span>'
     + '<span class="mono" style="font-size:11px;font-weight:800;color:' + (now ? "#4ade80" : RED) + '">' + tag + "</span>"
@@ -2066,7 +2066,7 @@ function potRow(ctx, key, emo, name, src, use) {
     + '<div class="c5r-potd">' + use + "</div></div></div>";
 }
 function potBox(title, rows, note) {
-  return '<div class="c5r-potbox"><div style="font-size:10.5px;font-weight:800;color:#ffd7d7;letter-spacing:-.01em">' + title + "</div>"
+  return '<div class="c5r-potbox"><div style="font-size:10.5px;font-weight:800;color:#fecdd3;letter-spacing:-.01em">' + title + "</div>"
     + '<div style="margin-top:3px">' + rows + "</div>"
     + (note ? '<div class="ir-s" style="margin-top:5px">' + note + "</div>" : "") + "</div>";
 }
@@ -2095,12 +2095,12 @@ function farmNums() {
 }
 function farmRow(ctx, key, emo, name, badge, desc) {
   return '<div class="c5r-farmrow">' + icxBox(ctx, "rewards", key, emo, 24, 7)
-    + '<div style="min-width:0"><div style="font-size:10.5px;font-weight:800;color:#ffd7d7">' + esc(name)
+    + '<div style="min-width:0"><div style="font-size:10.5px;font-weight:800;color:#fecdd3">' + esc(name)
     + ' <span class="c5r-src">' + badge + "</span></div>"
     + '<div class="c5r-potd">' + desc + "</div></div></div>";
 }
 function farmBox(title, rows, note) {
-  return '<div class="c5r-farmbox"><div style="font-size:10.5px;font-weight:800;color:#ffd7d7;letter-spacing:-.01em">' + title + "</div>"
+  return '<div class="c5r-farmbox"><div style="font-size:10.5px;font-weight:800;color:#fecdd3;letter-spacing:-.01em">' + title + "</div>"
     + '<div style="margin-top:3px">' + rows + "</div>"
     + (note ? '<div class="ir-s" style="margin-top:5px">' + note + "</div>" : "") + "</div>";
 }
@@ -2139,7 +2139,7 @@ function blueberryCard(ctx) {
   var inRange = !!cur;
   var head = '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
     + icxBox(ctx, "rewards", "blueberry_farm", "🫐", 24, 7)
-    + '<b style="font-size:11.5px;color:#ffd7d7">블루베리 농장 · 30분 1회</b>'
+    + '<b style="font-size:11.5px;color:#fecdd3">블루베리 농장 · 30분 1회</b>'
     + '<span class="c5r-src">260~350 미만 · 추가 경험치·멀티킬 미적용</span></div>';
 
   /* 1) 지금 레벨 기준 한 줄 */
@@ -2192,14 +2192,14 @@ function blueberryCard(ctx) {
   for (i = 0; i < B.rows.length; i++) {
     var r = B.rows[i], on = inRange && r.lv === lv;
     rows += '<div style="display:flex;align-items:baseline;gap:6px;padding:2px 0;border-top:1px solid rgba(255,255,255,.04);font-size:10px;'
-      + (on ? "background:rgba(239,68,68,.1);" : "") + '">'
+      + (on ? "background:rgba(190,18,60,.1);" : "") + '">'
       + '<span class="mono" style="width:34px;flex:none;color:' + (on ? RED : DIM2) + '">' + r.lv + '</span>'
       + '<span class="mono" style="flex:1;min-width:0;text-align:right;color:#e8ecf5">' + n3(r.exp) + '</span>'
-      + '<span class="mono" style="width:52px;flex:none;text-align:right;color:' + (on ? RED : "#ffc2c2") + '">' + r.pct.toFixed(3) + '%</span>'
+      + '<span class="mono" style="width:52px;flex:none;text-align:right;color:' + (on ? RED : "#fecdd3") + '">' + r.pct.toFixed(3) + '%</span>'
       + '</div>';
   }
   h += '<details style="margin-top:7px;border-top:1px solid rgba(255,255,255,.06);padding-top:6px">'
-    + '<summary style="list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:10px;color:#ffc2c2">'
+    + '<summary style="list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:10px;color:#fecdd3">'
     + '<span style="font-weight:800">260~299 전체 경험치표 (40레벨)</span>'
     + '<span style="color:' + DIM2 + '">경험치 · 배율</span>'
     + '<span class="c5chev" aria-hidden="true"></span></summary>'
@@ -2229,7 +2229,7 @@ function passSourceDetails(ctx) {
   return '<details class="tlstep" style="margin-top:8px;border:0;border-top:1px solid rgba(255,255,255,.06);border-radius:0;background:transparent;padding-top:9px">'
     + '<summary style="list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
     + '<span style="font-size:10px;letter-spacing:.12em;color:' + DIM2 + '">어디서 얼마나 들어오나 · ' + (f.hasExp ? "EXP 패스 포함" : "무료 패스 기준") + "</span>"
-    + '<span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#ffc2c2;background:#141414;border:1px solid rgba(239,68,68,.3);border-radius:99px;padding:2px 7px;white-space:nowrap">'
+    + '<span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#fecdd3;background:#141414;border:1px solid rgba(190,18,60,.3);border-radius:99px;padding:2px 7px;white-space:nowrap">'
     + "♨️ 패스분 " + n3(f.saunaPass) + "장" + (f.saunaShop ? " + 코인샵 " + n3(f.saunaShop) : "") + " · 🧪 " + n3(f.expIn) + "점</span>"
     + '<span class="tl-arr" style="margin-left:auto" aria-hidden="true"></span></summary>'
     + '<div style="padding-top:7px">' + rows
@@ -2298,7 +2298,7 @@ function goalCutBox(stage) {
   var tb = GOAL_CUT[k] || GOAL_CUT.gm285;
   var line = tb[stage] || "";
   if (!line) return "";
-  return '<div class="c5r-goalcut"><b style="color:#ffb4b4">🎯 ' + esc(G.label || "") + ' 추천 장비</b> · ' + line + "</div>";
+  return '<div class="c5r-goalcut"><b style="color:#fda4af">🎯 ' + esc(G.label || "") + ' 추천 장비</b> · ' + line + "</div>";
 }
 
 /* ── 200~260 사냥터 한 칸 (수령 보상 포함) ───────────────────────────── */
@@ -2667,10 +2667,10 @@ function granRow(ctx, g, idx, now, opt) {
     + '<div class="ir-s" style="margin-top:4px">' + ((opt.gw && g.gwMemo) ? g.gwMemo : g.memo)
     + (!opt.gw && g.days ? " · <b>하루 1시간 사냥 기준 " + esc(g.days) + "</b>" : "") + "</div>"
     /* v137 — 285+ 카르시온 배치도 제외 안내 */
-    + (g.janusExcl ? '<div class="ir-s" style="margin-top:4px;padding:5px 8px;border:1px dashed rgba(239,68,68,.35);border-radius:7px;color:#fecaca">🗺️ <b>' + esc(g.janusExcl) + "</b> — 3야누스+파운틴 배치도는 260~284 구간에만 있어요.</div>" : "")
+    + (g.janusExcl ? '<div class="ir-s" style="margin-top:4px;padding:5px 8px;border:1px dashed rgba(190,18,60,.35);border-radius:7px;color:#fecdd3">🗺️ <b>' + esc(g.janusExcl) + "</b> — 3야누스+파운틴 배치도는 260~284 구간에만 있어요.</div>" : "")
     + "</div>";
   if (g.grants && !opt.noRew) {
-    h += '<div style="margin:7px 0 0 35px;font-size:10px;color:#aeb6c8;line-height:1.5"><b style="color:#ffd7d7">이 구간 레벨 보상</b> · ' + esc(g.grants) + "</div>";
+    h += '<div style="margin:7px 0 0 35px;font-size:10px;color:#aeb6c8;line-height:1.5"><b style="color:#fecdd3">이 구간 레벨 보상</b> · ' + esc(g.grants) + "</div>";
   }
   var rews = opt.noRew ? [] : (g.rew || []);
   for (var k = 0; k < rews.length; k++) {
@@ -2700,7 +2700,7 @@ function sixthStepBody(ctx) {
     + '<div style="font-size:10px;color:' + DIM2 + ';margin-top:3px;line-height:1.45">2025년 말 완화로 <b>7개 → 1개</b> · 스토리 연출은 건너뛸 수 있어요</div>'
     + "</div></div>";
   body += '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:11px 0 2px">'
-    + '<div style="background:#141414;border:1px solid rgba(239,68,68,.3);border-radius:9px;padding:8px 7px;text-align:center;min-width:0">'
+    + '<div style="background:#141414;border:1px solid rgba(190,18,60,.3);border-radius:9px;padding:8px 7px;text-align:center;min-width:0">'
     + '<b class="mono" style="display:block;font-size:13px;color:' + RED + ';white-space:nowrap">1개</b>'
     + '<span style="display:block;font-size:9px;color:' + DIM2 + ';margin-top:2px;line-height:1.3">아케인스톤<br>100억</span></div>'
     + '<div style="background:#141414;border:1px solid #292929;border-radius:9px;padding:8px 7px;text-align:center;min-width:0">'
@@ -2719,7 +2719,7 @@ function sixthStepBody(ctx) {
            · 참여 대상: «12/17 점검 후 생성 캐릭터»(제로는 챕터 2 완료) · 보상 수령 내역은 메이플ID 내 모든 캐릭터 공유
            · 보스 미션은 연습 모드도 인정(‘전체 페이즈 연습’ 선택 시) */
         + '<details style="margin-top:6px;border:1px solid #292929;border-radius:8px;background:#141414">'
-        + '<summary style="cursor:pointer;padding:6px 8px;font-size:10.5px;font-weight:800;color:#ffd7d7;list-style:none;display:flex;align-items:center;gap:5px">📋 미션 6종 · 보상표 (공식 1.2.422)<span class="c5chev" aria-hidden="true"></span></summary>'
+        + '<summary style="cursor:pointer;padding:6px 8px;font-size:10.5px;font-weight:800;color:#fecdd3;list-style:none;display:flex;align-items:center;gap:5px">📋 미션 6종 · 보상표 (공식 1.2.422)<span class="c5chev" aria-hidden="true"></span></summary>'
         + '<div style="padding:2px 8px 8px;font-size:10px;line-height:1.6;color:#aeb6c8">'
         + '<b style="color:#eef1f7">① 캐릭터 최초 생성 완료</b> — 4배 쿠폰 2 · VIP 버프(경험치) 10 · 스페셜 명예의 훈장 50 · 달콤한 정령(30일) 1<br>'
         + '<b style="color:#eef1f7">② 5차 전직 완료</b> — 4배 쿠폰 2 · 경험의 코어 젬스톤 20 · 선택 아케인심볼 교환권 500 · VIP 부스터 10<br>'
@@ -2727,7 +2727,7 @@ function sixthStepBody(ctx) {
         + '<b style="color:#eef1f7">④ 6차 전직 완료</b> — 4배 쿠폰 2 · 선택 심볼 교환권 100 · VIP 사우나 이용권 2 · 솔 에르다/솔 에르다 조각 선택권 5<br>'
         + '<b style="color:#eef1f7">⑤ 벨룸(카오스) 1인 격파</b> — VIP 부스터 20 · 카르마 검은 환생의 불꽃 50 · 유니크 엠블렘/보조무기 상자 1<br>'
         + '<b style="color:#eef1f7">⑥ 루시드(이지) 1인 격파</b> — VIP 사우나 이용권 2 · 카르마 유니크 잠재능력부여 스크롤 100% 1 · 카르마 에디셔널 에픽 잠재능력부여 스크롤 100% 1<br>'
-        + '<b style="color:#ffd7d7">전미션 완료</b> — 은빛 일러스트 의뢰 티켓 1 · 난생 처음 세트 1 · 우리의 단풍나무 의자 1(영구)<br>'
+        + '<b style="color:#fecdd3">전미션 완료</b> — 은빛 일러스트 의뢰 티켓 1 · 난생 처음 세트 1 · 우리의 단풍나무 의자 1(영구)<br>'
         + '<span style="color:#8b93a5">· 합계: 4배 쿠폰 8 · VIP 부스터 40 · 심볼 600(아케인 500 + 선택 100) · 250 보상 이벤트 링 · 보스 미션은 연습 모드(전체 페이즈)도 인정 · 미션 달성 후 [완료하기]를 눌러 수령</span>'
         + '</div></details>' },
     { n: "2", t: "<b>Borderless</b> 선행퀘(건너뛰기) → <b>[6차] 통합된 차원</b> 수락",
@@ -3368,7 +3368,7 @@ function calendarBlock() {
   }
   return '<details class="tlstep tip" style="margin-top:7px">'
     + '<summary><div class="tl-hd" style="padding:0;min-width:0;width:100%;align-items:flex-start">'
-    + '<span style="font-size:10px;font-weight:800;letter-spacing:-.01em;color:#ffd7d7;min-width:0;line-height:1.6;display:block">📌 마감 캘린더<br>'
+    + '<span style="font-size:10px;font-weight:800;letter-spacing:-.01em;color:#fecdd3;min-width:0;line-height:1.6;display:block">📌 마감 캘린더<br>'
     + '<span style="font-weight:600;color:#b7bfd1">크림슨 수령 마감 12/30 · 보약 2/17</span><br>'
     + '<span style="font-weight:600;color:#b7bfd1">리프 시작 1/21·2/18·3/18</span><br>'
     + '<span style="font-weight:600;color:#b7bfd1">서플라이 수령 3/24 · 티어 보상 수령 3/25 점검 전 · 리프 마감 3/31</span><br>'
