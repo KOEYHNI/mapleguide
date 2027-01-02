@@ -1,3 +1,12 @@
+## v272 (2027-01-03 05:42 KST · 🛠️ 즐겨찾기 ✎ 편집 버튼 알약·테두리 제거(플랫) · 활성 칩 입체 빨강 그라디언트 · `?v=272`)
+
+- **계기**: 사용자 지시 2027-01-03 — `"편집버튼알약처럼하는건빼야지"` · `"태두리없애"` · `"활성화된캐릭은테두리만빨강인데"` `"배경도같이"` `"입채적으로해줘"`(입체적으로).
+- **① ✎ 편집 플랫화 (`index.html` `.qsw-edit`)**: 알약 배경·테두리(`border`·`background`·`border-radius:999px`) 제거 → `border:0;border-radius:0;background:transparent;color:#a1a8b6;font-weight:600;padding:0 6px` 아이콘+텍스트 플랫 버튼 · `:active` 흰 글자(`#ffffff`·배경 투명) · `@media (hover:hover)` hover `#e5e7eb` · 높이 32px 유지.
+- **② 넘침(overflow) 상태만 불투명 배경**: `.qsw.has-overflow .qsw-row:not(.qsw-editing) .qsw-edit` → `background:#0b0b0d;border-color:transparent;color:#c7cdd8;padding-left:12px` + `::before` 왼쪽 22px 페이드 그라디언트 유지 — 테두리 없음 · `position:sticky;right:0` 그대로.
+- **③ 활성 칩 입체 빨강 (`.qsw-pill.on`)**: `border-color:#f87171` · `background:linear-gradient(180deg,#dc2626 0%,#991b1b 100%)` · `box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.35),0 2px 8px rgba(220,38,38,.38)` · `.qsw-pill.on .qsw-nm{color:#ffffff}` · `.qsw-pill.on .qsw-x{color:#fee2e2}` · `.qsw-pill.on .qsw-h{color:#fee2e2}` · 비활성 `.qsw-pill`은 `#141414`/`#333333` 유지.
+- **④ 불변**: 편집 모드 `↺ 되돌리기`·`✓ 저장`(`#dc2626`) 그대로 · `core.js`·`c5_calc.js`·`c5_tab_dash.js` 동작 변경 0(아이콘 `?v=272` 1곳만) · 칩 치수(32px·13px·패딩 13·간격 8)·JS 로직 변경 0 · 스펙 효율·하이퍼·헥사 최적화 감사는 다음 버전.
+- **검증**: `tests/c5/v272_test.py` 신규 — 390×844/1440×900 Playwright 실측: 2칩 편집버튼 `border-width 0px`·`border-radius 0px`·`background rgba(0,0,0,0)`·`::before none`·글자 `#a1a8b6`·마지막 칩 +8px inline · 8칩 `has-overflow` sticky 우측 끝(`ed.right=row.right=378`)·배경 `#0b0b0d`·왼쪽 페이드 22px·테두리 0px · 활성 칩 그라디언트·테두리 `#f87171`·인셋 광택·흰 글자 · 편집 모드 `↺`/`✓ 저장` 불변 · JS 오류 0 · `v271_test.py`·`v270_test.py`·`v269_test.py`(버전 기대값만 272)·`render_test.py`·`dom_test.py` 0 FAIL · `?v=272` 30곳+dash 1곳 · 미니앱 8b74d7c7-4bd3-4383-a0eb-ce5e006b07c7 동시 배포 · 캡처 첨부 없음.
+
 ## v271 (2027-01-03 05:45 KST · 🛠️ 즐겨찾기 빠른 전환 칩 개편 — 32px·13px 칩 · 평시 ×/≡ 제거 · 마지막 칩 옆 ✎ 편집(넘치면 sticky right + 페이드) · 편집 모드 [≡ 이름 ×] 드래그 순서 변경·↺ 되돌리기·✓ 저장 · 검빨 테마 · `?v=271`)
 
 - **계기**: 사용자 지시 2027-01-03 — `"일단너무짝아"` `"글씨가좀키우고"` `"x표기하지말고 옆에 편집버튼을두자"` · IMG_5247/5248(maplescouter 즐겨찾기) `"이런식으로"` `"대신우리는 편집버튼이 이름옆에"` `"마지막이름옆에뜨개해"` · `"ㅇㅇ그렇게123다반영 ㄱㄱ"`(sticky 하이브리드·편집 × 즉시 빼기) · `"검빨테마는유지다"` · `"일단즐겨찾기만고치고 스펙효율이랑 실측대조는 다음버전에해"`.

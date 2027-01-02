@@ -16,12 +16,12 @@
 <meta name="color-scheme" content="dark">
 <title>메이플 가이드</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="icon" href="favicon.ico?v=271" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=271">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=271">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=271">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=271">
-<link rel="manifest" href="manifest.json?v=271">
+<link rel="icon" href="favicon.ico?v=272" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=272">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=272">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=272">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=272">
+<link rel="manifest" href="manifest.json?v=272">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="메이플 가이드">
@@ -1162,6 +1162,7 @@ body.c5-modal-open .ux-fab{opacity:0 !important;visibility:hidden !important;poi
    v271 — 칩 키움(높이 32 · 글자 13 · 좌우 13 · 간격 8) · 평시 × 없음
      · [칩…] ✎ 편집 — 마지막 칩 바로 옆(inline), 줄이 넘칠 때만 sticky right:0 + 왼쪽 페이드
      · 편집 모드: [≡ 이름 ×] 드래그 순서 변경 · ↺ 되돌리기 · ✓ 저장(빨강) · 검빨 테마만
+   v272 — ✎ 편집 알약 배경·테두리 제거(플랫 회색 텍스트, 넘침 시에만 #0b0b0d+왼쪽 페이드) · 활성 칩 입체 빨강 그라디언트(#dc2626→#991b1b·#f87171 테두리·인셋 하이라이트)
    ════════════════════════════════════════════════════════════════ */
 .qsw{width:100%;max-width:980px;margin:-6px auto 0;padding:0 0 10px;min-width:0}
 .qsw[hidden]{display:none!important}
@@ -1174,7 +1175,8 @@ body.c5-modal-open .ux-fab{opacity:0 !important;visibility:hidden !important;poi
   line-height:1;white-space:nowrap;box-sizing:border-box;transition:border-color .15s,background .15s}
 .qsw-pill button{min-height:0}
 #app .qsw-pill,#app .qsw-pill button{min-height:0}
-.qsw-pill.on{border-color:#ef4444;background:#1c1114;box-shadow:0 0 0 1px rgba(239,68,68,.26),0 0 6px rgba(239,68,68,.10)}
+.qsw-pill.on{border-color:#f87171;background:#8f1717;background:linear-gradient(180deg,#dc2626 0%,#991b1b 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.35),0 2px 8px rgba(220,38,38,.38)}
+.qsw-pill.on .qsw-nm{color:#ffffff}
 .qsw-nm{-webkit-appearance:none;appearance:none;border:0;background:transparent;color:#ffffff;font-family:inherit;
   font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1;padding:0 13px;margin:0;
   height:100%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
@@ -1190,7 +1192,8 @@ body.c5-modal-open .ux-fab{opacity:0 !important;visibility:hidden !important;poi
   font-size:13px;font-weight:600;line-height:1;padding:0 12px 0 4px;margin:0;
   height:100%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
   -webkit-tap-highlight-color:transparent}
-.qsw-pill.on .qsw-x{color:#d7dbe3}
+.qsw-pill.on .qsw-x{color:#fee2e2}
+.qsw-pill.on .qsw-h{color:#fee2e2}
 .qsw-nm:active,.qsw-x:active,.qsw-h:active{background:rgba(255,255,255,.07)}
 .qsw-nm:focus-visible,.qsw-x:focus-visible,.qsw-h:focus-visible,.qsw-btn:focus-visible{outline:2px solid rgba(239,68,68,.6);outline-offset:-2px}
 /* v271 — 편집·되돌리기·저장: 마지막 칩 바로 옆(inline) · 넘치는 줄에서만 편집 버튼 sticky right:0 + 왼쪽 페이드 */
@@ -1201,13 +1204,17 @@ body.c5-modal-open .ux-fab{opacity:0 !important;visibility:hidden !important;poi
 #app .qsw-btn{min-height:0;height:32px;padding:0 11px}
 .qsw-btn:active{background:#1f1f23}
 .qsw-btn svg{display:block;width:13px;height:13px;flex:0 0 auto}
-.qsw-edit{position:sticky;right:0;z-index:4}
+/* v272 — 평시 ✎ 편집: 알약 배경·테두리 없이 플랫 아이콘+텍스트(차분한 회색 · hover/active 밝게) */
+.qsw-edit{position:sticky;right:0;z-index:4;border:0;border-radius:0;background:transparent;color:#a1a8b6;padding:0 6px;font-weight:600;transition:color .15s}
+#app .qsw-edit{padding:0 6px}
+.qsw-edit:active{background:transparent;color:#ffffff}
+@media (hover:hover){.qsw-edit:hover{color:#e5e7eb}}
 .qsw-undo{position:sticky;right:0;z-index:4;border-color:transparent;background:transparent;color:#cbd5e1;padding:0 6px}
 #app .qsw-undo{padding:0 6px}
 .qsw-save{border-color:#ef4444;background:#dc2626;color:#ffffff;padding:0 12px}
 #app .qsw-save{padding:0 12px}
 .qsw-save:active{background:#b91c1c}
-.qsw.has-overflow .qsw-row:not(.qsw-editing) .qsw-edit{background:#0b0b0d;border-color:#3a3a3f;padding-left:12px}
+.qsw.has-overflow .qsw-row:not(.qsw-editing) .qsw-edit{background:#0b0b0d;border-color:transparent;color:#c7cdd8;padding-left:12px}
 #app .qsw.has-overflow .qsw-row:not(.qsw-editing) .qsw-edit{padding-left:12px}
 .qsw.has-overflow .qsw-row:not(.qsw-editing) .qsw-edit::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:22px;background:linear-gradient(to right,rgba(11,11,13,0),#0b0b0d);pointer-events:none}
 
@@ -1237,7 +1244,7 @@ html body #p5 .c5e-tile{padding:5px 8px 7px}
   <header class="hero">
     <div class="hhead">
       <div class="htitle">
-        <h1><img class="hlogo" id="hlogo" src="assets/icon-192.png?v=271" alt="메이플 가이드"><span id="htitle">메이플 가이드</span></h1>
+        <h1><img class="hlogo" id="hlogo" src="assets/icon-192.png?v=272" alt="메이플 가이드"><span id="htitle">메이플 가이드</span></h1>
         <span class="dday" id="dday">D-1</span>
       </div>
       <div class="hact">
@@ -1336,7 +1343,7 @@ html body #p5 .c5e-tile{padding:5px 8px 7px}
   <!-- v252 — 조회 중 중앙 원형 게이지 로딩창 (단계: 캐릭터 → 환산 → 기록 → 화면) -->
   <div class="c5lo-bd" id="c5loadov" hidden aria-hidden="true">
     <div class="c5lo-card" role="status" aria-live="polite" aria-atomic="true" aria-label="불러오는 중">
-      <img class="c5lo-leaf" src="assets/icon-192.png?v=271" alt="" aria-hidden="true">
+      <img class="c5lo-leaf" src="assets/icon-192.png?v=272" alt="" aria-hidden="true">
       <div class="c5lo-ring">
         <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
           <defs><linearGradient id="c5loGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fca5a5"/><stop offset="55%" stop-color="#ef4444"/><stop offset="100%" stop-color="#b91c1c"/></linearGradient></defs>
@@ -1381,30 +1388,30 @@ html body #p5 .c5e-tile{padding:5px 8px 7px}
   </div>
 </div>
 
-<script src="c5_icons.js?v=271" defer></script>
-<script src="c5_item_icons.js?v=271" defer></script>
-<script src="c5_skill_icons.js?v=271" defer></script>
-<script src="c5_calc.js?v=271" defer></script>
-<script src="c5_hero.js?v=271" defer></script>
+<script src="c5_icons.js?v=272" defer></script>
+<script src="c5_item_icons.js?v=272" defer></script>
+<script src="c5_skill_icons.js?v=272" defer></script>
+<script src="c5_calc.js?v=272" defer></script>
+<script src="c5_hero.js?v=272" defer></script>
 <!-- 전직업 육성·극딜·시퀀스 데이터 (병렬 3트랙 산출물) + 하위 전직 → 최종 직업 매핑 -->
-<script src="c5_jobs_data.js?v=271" defer></script>
-<script src="c5_jobs_p2.js?v=271" defer></script>
-<script src="c5_jobs_p3.js?v=271" defer></script>
-<script src="c5_jobs_hexa.js?v=271" defer></script>
+<script src="c5_jobs_data.js?v=272" defer></script>
+<script src="c5_jobs_p2.js?v=272" defer></script>
+<script src="c5_jobs_p3.js?v=272" defer></script>
+<script src="c5_jobs_hexa.js?v=272" defer></script>
 <!-- 환산·보스컷 엔진 (다꺼 스펙 & 환산의 core.js 그대로) + 이 앱 연동 모듈 -->
-<script src="job_cuts_extra.js?v=271" defer></script>
-<script src="class_coef_extra.js?v=271" defer></script>
-<script src="core.js?v=271" defer></script>
-<script src="c5_spec.js?v=271" defer></script>
+<script src="job_cuts_extra.js?v=272" defer></script>
+<script src="class_coef_extra.js?v=272" defer></script>
+<script src="core.js?v=272" defer></script>
+<script src="c5_spec.js?v=272" defer></script>
 <!-- 목표 티어·패스 → 추천 장비/로드맵 프로필 (2·5탭 공용) -->
-<script src="c5_goal.js?v=271" defer></script>
-<script src="c5_tab_dash.js?v=271" defer></script>
-<script src="c5_gh_nexon.js?v=271" defer></script>
-<script src="c5_tab_road.js?v=271" defer></script>
-<script src="c5_janus_imgs.js?v=271" defer></script>
-<script src="c5_janus_imgs2.js?v=271" defer></script>
-<script src="c5_janus_imgs3.js?v=271" defer></script>
-<script src="c5_tab_rest.js?v=271" defer></script>
+<script src="c5_goal.js?v=272" defer></script>
+<script src="c5_tab_dash.js?v=272" defer></script>
+<script src="c5_gh_nexon.js?v=272" defer></script>
+<script src="c5_tab_road.js?v=272" defer></script>
+<script src="c5_janus_imgs.js?v=272" defer></script>
+<script src="c5_janus_imgs2.js?v=272" defer></script>
+<script src="c5_janus_imgs3.js?v=272" defer></script>
+<script src="c5_tab_rest.js?v=272" defer></script>
 <script>
 (function(){
 "use strict";
@@ -3755,7 +3762,7 @@ function paintDday(){
     if (htEl) htEl.textContent = "메이플 가이드";
     var hlgEl = document.getElementById('hlogo');
     if (hlgEl) {
-      hlgEl.src = "assets/icon-192.png?v=271";
+      hlgEl.src = "assets/icon-192.png?v=272";
       hlgEl.alt = "메이플 가이드";
     }
     try { document.title = "메이플 가이드"; } catch (eDT) {}
